@@ -203,8 +203,8 @@ public sealed class GoalPlanner
 
         if (selection.InstallStyle == InstallStyle.FullPowerUser)
         {
-            AddMany(recommended, catalog.Tools.Where(x => !x.IsHeavy && x.InstallTier.Equals("Recommended", StringComparison.OrdinalIgnoreCase)).Select(x => x.ToolId), catalog.Tools.ToDictionary(x => x.ToolId, StringComparer.OrdinalIgnoreCase));
-            AddMany(optional, catalog.Tools.Where(x => x.InstallTier.Equals("Optional", StringComparison.OrdinalIgnoreCase)).Select(x => x.ToolId), catalog.Tools.ToDictionary(x => x.ToolId, StringComparer.OrdinalIgnoreCase));
+            AddMany(recommended, catalog.Tools.Where(x => !x.IsDesktopApp && !x.IsHeavy && x.InstallTier.Equals("Recommended", StringComparison.OrdinalIgnoreCase)).Select(x => x.ToolId), catalog.Tools.ToDictionary(x => x.ToolId, StringComparer.OrdinalIgnoreCase));
+            AddMany(optional, catalog.Tools.Where(x => !x.IsDesktopApp && x.InstallTier.Equals("Optional", StringComparison.OrdinalIgnoreCase)).Select(x => x.ToolId), catalog.Tools.ToDictionary(x => x.ToolId, StringComparer.OrdinalIgnoreCase));
         }
     }
 

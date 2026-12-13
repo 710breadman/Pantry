@@ -2,8 +2,8 @@
 
 ## Before editing
 
-1. Read `PROJECT_STATUS.md`.
-2. Read `ROADMAP.md`.
+1. Read `docs/PROJECT_STATUS.md`.
+2. Read `docs/ROADMAP.md`.
 3. Keep native catalog changes in `tool_catalog.json`.
 4. Update `tool-catalog.json` only when legacy CLI behavior also needs the
    change.
@@ -32,12 +32,12 @@ if ($result.FailedCount -gt 0) { exit $result.FailedCount }
 
 ## Change rules
 
-- Do not commit generated paths listed in `ARTIFACTS.md`.
+- Do not commit generated paths listed in `docs/ARTIFACTS.md`.
 - Do not put secrets, tokens, usernames, or machine-specific report data in
   source.
 - Add/update tests with behavior changes.
-- Update `PROJECT_STATUS.md` after verified work.
-- Update `ROADMAP.md` only when scope or completion state changes.
+- Update `docs/PROJECT_STATUS.md` after verified work.
+- Update `docs/ROADMAP.md` only when scope or completion state changes.
 - After each completed, verified roadmap step: create a focused commit and push
   it to `origin`. Do not accumulate multiple completed steps locally.
 - Public The Pantry releases require version, checksum, provenance metadata, and

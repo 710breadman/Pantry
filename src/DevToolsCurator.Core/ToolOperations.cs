@@ -29,7 +29,7 @@ public sealed class ToolOperationService
             var id = tool.WingetIds[0];
             return new ToolCommand(
                 "winget.exe",
-                ["install", "--id", id, "--exact", "--source", "winget", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"],
+                ["install", "--id", id, "--exact", "--source", tool.WingetSource, "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"],
                 $"Install {tool.DisplayName} with winget",
                 tool.IsHeavy);
         }
@@ -50,7 +50,7 @@ public sealed class ToolOperationService
             var id = tool.WingetIds[0];
             return new ToolCommand(
                 "winget.exe",
-                ["upgrade", "--id", id, "--exact", "--source", "winget", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"],
+                ["upgrade", "--id", id, "--exact", "--source", tool.WingetSource, "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"],
                 $"Update {tool.DisplayName} with winget",
                 tool.IsHeavy);
         }
@@ -108,6 +108,12 @@ public sealed class ToolOperationService
                 continue;
             }
 
+            if (target.IsWebApp)
+            {
+                InstallWebAppShortcut(target, progress);
+                continue;
+            }
+
             var command = BuildInstallCommand(target.Tool);
             if (command is null)
             {
@@ -124,6 +130,32 @@ public sealed class ToolOperationService
 
             await RunCommandAsync(target, "Install", command, progress, cancellationToken);
         }
+    }
+
+    private static void InstallWebAppShortcut(ToolScanResult target, IProgress<ToolOperationEvent>? progress)
+    {
+        var success = false;
+        string message;
+        try
+        {
+            WebAppShortcut.Install(target.Tool!);
+            success = true;
+            message = "App shortcut created in the Start menu.";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException
+            or PlatformNotSupportedException or System.Runtime.InteropServices.COMException)
+        {
+            message = ex.Message;
+        }
+
+        progress?.Report(new ToolOperationEvent
+        {
+            ToolId = target.ToolId,
+            ToolName = target.DisplayName,
+            Action = "Install",
+            Message = message,
+            Success = success
+        });
     }
 
     public async Task RunUpdateQueueAsync(IEnumerable<ToolScanResult> targets, IProgress<ToolOperationEvent>? progress = null, CancellationToken cancellationToken = default)
@@ -184,7 +216,7 @@ public sealed class ToolOperationService
 
     public async Task<bool> ValidateWingetIdAsync(ToolDefinition tool, CancellationToken cancellationToken = default)
     {
-        return tool.WingetIds.Count == 0 || await _winget.ValidateIdAsync(tool.WingetIds[0], cancellationToken);
+        return tool.WingetIds.Count == 0 || await _winget.ValidateIdAsync(tool.WingetIds[0], cancellationToken, tool.WingetSource);
     }
 
     private async Task RunCommandAsync(ToolScanResult target, string action, ToolCommand command, IProgress<ToolOperationEvent>? progress, CancellationToken cancellationToken)

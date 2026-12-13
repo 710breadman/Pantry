@@ -19,7 +19,7 @@ public sealed class DashboardCard
 public sealed class ToolCategoryGroup
 {
     public string Name { get; init; } = "";
-    public ObservableCollection<ToolScanResult> Tools { get; init; } = [];
+    public IReadOnlyList<CatalogRow> Rows { get; init; } = [];
 }
 
 public sealed class LanguageChoice
@@ -38,8 +38,34 @@ public sealed class ActionResultRecord
     public string Message { get; init; } = "";
 }
 
+public sealed class CatalogRow(ToolScanResult result, bool canSelect, bool selected, Action<bool> selectionChanged)
+{
+    private bool _isSelected = selected;
+
+    public ToolScanResult Result { get; } = result;
+    public bool CanSelect { get; } = canSelect;
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (!CanSelect || _isSelected == value)
+            {
+                return;
+            }
+
+            _isSelected = value;
+            selectionChanged(value);
+        }
+    }
+}
+
 public sealed class MainViewModel : INotifyPropertyChanged
 {
+    private readonly HashSet<string> _selectedAppIds = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _selectedToolIds = new(StringComparer.OrdinalIgnoreCase);
+
     private readonly CatalogService _catalogService = new();
     private readonly GoalPlanner _goalPlanner = new();
     private readonly WingetCache _winget = new();
@@ -77,7 +103,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
         RepairIssuesCommand = new AsyncRelayCommand(_ => RepairIssuesAsync(), _ => !IsBusy && HasRepairableIssues());
         ExportSummaryCommand = new AsyncRelayCommand(_ => ExportSummaryAsync(), _ => !IsBusy);
         OpenReportFolderCommand = new RelayCommand(_ => OpenReportFolder(), _ => _reportWriter is not null && !IsBusy);
-        InstallToolCommand = new AsyncRelayCommand(p => InstallToolAsync(p as ToolScanResult), p => p is ToolScanResult result && result.CanInstall && !IsBusy);
+        InstallToolCommand = new AsyncRelayCommand(p => InstallToolAsync(p as ToolScanResult), p => p is ToolScanResult result && CanBatchInstall(result) && !IsBusy);
+        InstallSelectedCommand = new AsyncRelayCommand(_ => InstallSelectedAsync(), _ => CanSelectCatalogItems && !IsBusy && ReadySelectionCount > 0);
+        SaveProfileCommand = new RelayCommand(_ => SaveProfile(), _ => CanSelectCatalogItems && !IsBusy && _snapshot.Tools.Any(SetupProfileFile.IsDetectedInstallation));
+        LoadProfileCommand = new RelayCommand(_ => LoadProfile(), _ => CanSelectCatalogItems && !IsBusy && _snapshot.Tools.Count > 0);
+        OpenCatalogLinkCommand = new RelayCommand(p => _dialogService?.OpenOfficialDownload(((ToolScanResult)p!).Tool!.FallbackUrls[0]),
+            p => p is ToolScanResult result && (result.CanDownload || result.CanOpenWebsite) && !IsBusy);
         UpdateToolCommand = new AsyncRelayCommand(p => UpdateToolAsync(p as ToolScanResult), p => p is ToolScanResult result && result.CanUpdate && !IsBusy);
         RepairToolCommand = new AsyncRelayCommand(p => RepairToolAsync(p as ToolScanResult), p => p is ToolScanResult result && result.CanRepair && !IsBusy);
         FixPathCommand = new AsyncRelayCommand(p => FixPathAsync(p as ToolScanResult), p => p is ToolScanResult result && result.CanFixPath && !IsBusy);
@@ -100,6 +131,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public ObservableCollection<DashboardCard> Cards { get; } = [];
+    private HashSet<string> BatchSelection => CurrentView == "Tools" ? _selectedToolIds : _selectedAppIds;
+    private bool IsPersonalCatalog => CurrentView == "New PC Setup";
+    private bool CanSelectCatalogItems => CurrentView is "Tools" or "New PC Setup";
+    private int ReadySelectionCount => _snapshot.Tools.Count(x => BatchSelection.Contains(x.ToolId) && CanBatchInstall(x));
+    public string BatchSelectionSummary => $"{BatchSelection.Count} selected · {ReadySelectionCount} ready to install";
+    public bool ExpandCatalogGroups => CurrentView == "Tools" || ToolFilterMode == "selected" || !string.IsNullOrWhiteSpace(ToolFilter);
+
     public ObservableCollection<ToolCategoryGroup> ToolGroups { get; } = [];
     public ObservableCollection<ToolScanResult> Updates { get; } = [];
     public ObservableCollection<ToolScanResult> Issues { get; } = [];
@@ -107,7 +145,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<string> EventStream { get; } = [];
     public ObservableCollection<GoalProfile> GoalProfiles { get; } = [];
     public ObservableCollection<LanguageChoice> Languages { get; } = [];
-    public ObservableCollection<string> ToolFilterModes { get; } = ["all", "missing", "outdated", "errors", "installed", "optional", "selected"];
+    public ObservableCollection<string> ToolFilterModes { get; } = ["all", "missing", "outdated", "errors", "installed", "optional", "recommended", "selected"];
     public ObservableCollection<InstallStyle> InstallStyles { get; } = [InstallStyle.Minimal, InstallStyle.Recommended, InstallStyle.FullPowerUser];
     public ObservableCollection<UpdateBehavior> UpdateBehaviors { get; } = [UpdateBehavior.ManualReview, UpdateBehavior.OneClickRecommended, UpdateBehavior.UnattendedAllowed];
     public WizardSelection Selection { get; } = new();
@@ -122,6 +160,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand ExportSummaryCommand { get; }
     public ICommand OpenReportFolderCommand { get; }
     public ICommand InstallToolCommand { get; }
+    public ICommand InstallSelectedCommand { get; }
+    public ICommand SaveProfileCommand { get; }
+    public ICommand LoadProfileCommand { get; }
+    public ICommand OpenCatalogLinkCommand { get; }
     public ICommand UpdateToolCommand { get; }
     public ICommand RepairToolCommand { get; }
     public ICommand FixPathCommand { get; }
@@ -133,7 +175,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string CurrentView
     {
         get => _currentView;
-        set => SetField(ref _currentView, value);
+        set
+        {
+            if (!SetField(ref _currentView, value))
+            {
+                return;
+            }
+
+            NotifyBatchSelection();
+            if (!CanSelectCatalogItems)
+            {
+                return;
+            }
+
+            ToolFilter = "";
+            ToolFilterMode = "all";
+            OnPropertyChanged(nameof(ExpandCatalogGroups));
+            RefreshToolGroups();
+            SelectedTool = ToolGroups.SelectMany(x => x.Rows).FirstOrDefault()?.Result;
+        }
     }
 
     public bool IsBusy
@@ -155,6 +215,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (SetField(ref _toolFilter, value))
             {
+                OnPropertyChanged(nameof(ExpandCatalogGroups));
                 RefreshToolGroups();
             }
         }
@@ -167,6 +228,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (SetField(ref _toolFilterMode, value))
             {
+                OnPropertyChanged(nameof(ExpandCatalogGroups));
                 RefreshToolGroups();
             }
         }
@@ -282,7 +344,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         await WriteActionResultsAsync();
     }
 
-    private async Task ScanAsync(bool force)
+    private async Task ScanAsync(bool force, bool preserveEvents = false)
     {
         if (IsBusy)
         {
@@ -293,7 +355,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _scanCts = new CancellationTokenSource();
         IsBusy = true;
         StatusMessage = "Scanning system";
-        EventStream.Clear();
+        if (!preserveEvents)
+        {
+            EventStream.Clear();
+        }
         try
         {
             var progress = new Progress<string>(message => StatusMessage = message);
@@ -415,6 +480,139 @@ public sealed class MainViewModel : INotifyPropertyChanged
         await RunQueueAndRescanAsync(targets, "Repairing broken tools", install: true);
     }
 
+    private void SaveProfile()
+    {
+        var installed = _snapshot.Tools.Where(SetupProfileFile.IsDetectedInstallation).ToList();
+        var apps = installed.Where(IsPersonalApp).ToList();
+        var tools = installed.Where(x => !IsPersonalApp(x)).ToList();
+        var details = new List<string>();
+        AddInventorySection(details, "Installed apps", apps);
+        AddInventorySection(details, "Installed tools", tools);
+        if (installed.Count == 0 || _dialogService?.ReviewList("Review installed snapshot",
+            $"The current scan found {apps.Count} apps and {tools.Count} developer tools in The Pantry’s catalog.",
+            string.Join(Environment.NewLine, details), "Continue to save") != true)
+        {
+            return;
+        }
+
+        var path = _dialogService.ChooseProfileFile(save: true);
+        if (path is null)
+        {
+            return;
+        }
+
+        try
+        {
+            SetupProfileFile.Save(path, apps.Select(x => x.ToolId), tools.Select(x => x.ToolId));
+            StatusMessage = $"Saved {apps.Count} apps and {tools.Count} tools to {Path.GetFileName(path)}";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            _dialogService.ShowError("Could not save profile", ex.Message);
+        }
+    }
+
+    private static void AddInventorySection(List<string> details, string heading, List<ToolScanResult> entries)
+    {
+        details.Add($"{heading} ({entries.Count})");
+        details.AddRange(entries.OrderBy(x => x.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+            .Select(x => string.IsNullOrWhiteSpace(x.Version) ? $"  {x.DisplayName}" : $"  {x.DisplayName} — {x.Version}"));
+        details.Add("");
+    }
+
+    private void LoadProfile()
+    {
+        var path = _dialogService?.ChooseProfileFile(save: false);
+        if (path is null)
+        {
+            return;
+        }
+
+        SetupProfile profile;
+        try
+        {
+            profile = SetupProfileFile.Load(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
+        {
+            _dialogService?.ShowError("Could not load profile", ex.Message);
+            return;
+        }
+
+        var inventory = _snapshot.Tools.Where(x => x.Tool is not null && (profile.ToolIds is not null || IsPersonalApp(x)))
+            .ToDictionary(x => x.ToolId, StringComparer.OrdinalIgnoreCase);
+        var ids = profile.AppIds.Concat(profile.ToolIds ?? []).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var known = ids.Where(inventory.ContainsKey).Select(id => inventory[id]).ToList();
+        var unavailable = ids.Where(id => !inventory.ContainsKey(id)).ToList();
+        if (known.Count == 0)
+        {
+            _dialogService?.ShowError("No matching entries", "This profile contains no app or tool IDs in the current catalog.");
+            return;
+        }
+
+        var sections = new List<ProfileReviewSection> { BuildProfileReviewSection("Apps", known.Where(IsPersonalApp)) };
+        if (profile.ToolIds is not null)
+        {
+            sections.Add(BuildProfileReviewSection("Developer tools", known.Where(x => !IsPersonalApp(x))));
+        }
+
+        var confirmed = _dialogService?.ReviewProfile(Path.GetFileName(path), sections, unavailable);
+        if (confirmed is null)
+        {
+            return;
+        }
+
+        var included = confirmed.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var apps = known.Where(x => IsPersonalApp(x) && included.Contains(x.ToolId)).ToList();
+        var tools = known.Where(x => !IsPersonalApp(x) && included.Contains(x.ToolId)).ToList();
+        _selectedAppIds.Clear();
+        _selectedAppIds.UnionWith(apps.Select(x => x.ToolId));
+        if (profile.ToolIds is not null)
+        {
+            _selectedToolIds.Clear();
+            _selectedToolIds.UnionWith(tools.Select(x => x.ToolId));
+        }
+
+        ToolFilter = "";
+        ToolFilterMode = "selected";
+        RefreshToolGroups();
+        SelectedTool = (IsPersonalCatalog ? apps : tools).FirstOrDefault();
+        NotifyBatchSelection();
+        StatusMessage = $"Loaded {apps.Count} apps and {tools.Count} tools from {Path.GetFileName(path)}";
+    }
+
+    private ProfileReviewSection BuildProfileReviewSection(string heading, IEnumerable<ToolScanResult> entries) =>
+        new(heading, entries.OrderBy(x => x.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+            .Select(x => new ProfileReviewEntry(x.ToolId, x.DisplayName, ProfileStatus(x))).ToArray());
+
+    private string ProfileStatus(ToolScanResult result) => result.Status switch
+    {
+        ToolStatus.Installed_Current or ToolStatus.Installed_Outdated or ToolStatus.Installed_NotOnPath => "Already installed",
+        _ when SetupProfileFile.IsDetectedInstallation(result) => "Installed, needs attention",
+        _ when CanBatchInstall(result) => "Ready to install",
+        _ => "Manual setup or follow-up"
+    };
+
+    private async Task InstallSelectedAsync()
+    {
+        var selected = _snapshot.Tools.Where(x => BatchSelection.Contains(x.ToolId) && CanBatchInstall(x))
+            .OrderByDescending(x => x.Tool!.ImportanceScore).ToList();
+        var items = CurrentView == "Tools" ? "tools" : "apps";
+        if (selected.Count == 0 ||
+            _dialogService?.ReviewList($"Install selected {items}", $"Review these {items} before installing.",
+                string.Join(Environment.NewLine, selected.Select(x => x.DisplayName)), "Install selected") != true)
+        {
+            return;
+        }
+
+        var previousResultCount = ActionResults.Count;
+        await RunQueueAndRescanAsync(selected, $"Installing selected {items}", install: true);
+        var failures = ActionResults.Skip(previousResultCount).Count(x => !x.Success);
+        StatusMessage = failures == 0
+            ? "Install batch finished. See Reports for results."
+            : $"Install batch finished with {failures} errors. See Reports for details.";
+    }
+
     private async Task InstallToolAsync(ToolScanResult? tool)
     {
         if (tool is null)
@@ -499,7 +697,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
             return;
         }
 
-        var target = Directory.Exists(tool.DetectedPath) ? tool.DetectedPath : Path.GetDirectoryName(tool.DetectedPath);
+        var target = tool.IsWebApp || Directory.Exists(tool.DetectedPath)
+            ? tool.DetectedPath : Path.GetDirectoryName(tool.DetectedPath);
         if (string.IsNullOrWhiteSpace(target))
         {
             return;
@@ -555,7 +754,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             IsBusy = false;
         }
 
-        await ScanAsync(force: true);
+        await ScanAsync(force: true, preserveEvents: true);
     }
 
     private async Task ExportSummaryAsync()
@@ -606,7 +805,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private void CopyDiagnostics()
     {
         var text = string.Join(Environment.NewLine, _snapshot.Tools
-            .Where(x => x.Status is ToolStatus.Broken or ToolStatus.Installed_NotOnPath or ToolStatus.Missing_Recommended or ToolStatus.AuthNeeded)
+            .Where(x => x.RequiresAttention)
             .Select(x => $"{x.DisplayName}: {x.StatusText} - {x.Diagnostic}"));
         Clipboard.SetText(string.IsNullOrWhiteSpace(text) ? "No diagnostics." : text);
         StatusMessage = "Diagnostics copied";
@@ -659,23 +858,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         var selectedToolId = SelectedTool?.ToolId;
         Cards.Clear();
-        Cards.Add(new DashboardCard { Title = "Readiness", Value = _snapshot.Summary.ReadinessScore + "%", Detail = _snapshot.Summary.RecommendedNextAction });
-        Cards.Add(new DashboardCard { Title = "Goal Profile", Value = SelectedGoalName, Detail = PlanSummary });
-        Cards.Add(new DashboardCard { Title = "Critical Missing", Value = _snapshot.Summary.MissingCritical.ToString(), Detail = "Required or recommended for this goal" });
-        Cards.Add(new DashboardCard { Title = "Updates Available", Value = _snapshot.Summary.Outdated.ToString(), Detail = "Detected through winget upgrade when available" });
-        Cards.Add(new DashboardCard { Title = "Issues To Fix", Value = _snapshot.Summary.BrokenOrPathIssues.ToString(), Detail = "Broken, PATH, or reboot-needed items" });
-        Cards.Add(new DashboardCard { Title = "Recommended Next Action", Value = ShortNextAction(_snapshot.Summary.RecommendedNextAction), Detail = _snapshot.Summary.LastScanTime.ToLocalTime().ToString("g") });
+        var installedApps = _snapshot.Tools.Count(x => IsPersonalApp(x)
+            && x.Status is ToolStatus.Installed_Current or ToolStatus.Installed_Outdated or ToolStatus.Installed_NotOnPath);
+        Cards.Add(new DashboardCard { Title = "Apps detected", Value = installedApps.ToString(), Detail = "See installed apps in New PC Setup." });
+        Cards.Add(new DashboardCard { Title = "Updates available", Value = _operations.GetUpdateTargets(_snapshot.Tools).Count.ToString(), Detail = "Detected through winget upgrade when available" });
+        Cards.Add(new DashboardCard { Title = "Actions needed", Value = _snapshot.Tools.Count(x => x.RequiresAttention).ToString(), Detail = "Authentication, repair, PATH, and restart" });
 
+        _selectedAppIds.IntersectWith(_snapshot.Tools.Where(IsPersonalApp).Select(x => x.ToolId));
+        _selectedToolIds.IntersectWith(_snapshot.Tools.Where(x => x.Tool is not null).Select(x => x.ToolId));
+        NotifyBatchSelection();
         RefreshToolGroups();
 
         Updates.Clear();
-        foreach (var tool in _snapshot.Tools.Where(x => x.Status == ToolStatus.Installed_Outdated))
+        foreach (var tool in _operations.GetUpdateTargets(_snapshot.Tools))
         {
             Updates.Add(tool);
         }
 
         Issues.Clear();
-        foreach (var tool in _snapshot.Tools.Where(x => x.Status is ToolStatus.Broken or ToolStatus.Installed_NotOnPath or ToolStatus.AuthNeeded or ToolStatus.RebootNeeded or ToolStatus.Missing_Recommended))
+        foreach (var tool in _snapshot.Tools.Where(x => x.RequiresAttention))
         {
             Issues.Add(tool);
         }
@@ -686,9 +887,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
             IssueMessages.Add(issue);
         }
 
-        SelectedTool = !string.IsNullOrWhiteSpace(selectedToolId)
-            ? _snapshot.Tools.FirstOrDefault(x => x.ToolId.Equals(selectedToolId, StringComparison.OrdinalIgnoreCase)) ?? _snapshot.Tools.FirstOrDefault()
-            : _snapshot.Tools.FirstOrDefault();
+        var visibleTools = CanSelectCatalogItems
+            ? ToolGroups.SelectMany(x => x.Rows).Select(x => x.Result) : _snapshot.Tools;
+        SelectedTool = visibleTools.FirstOrDefault(x => x.ToolId.Equals(selectedToolId, StringComparison.OrdinalIgnoreCase))
+            ?? visibleTools.FirstOrDefault();
         OnPropertyChanged(nameof(Cards));
         OnPropertyChanged(nameof(ToolGroups));
         OnPropertyChanged(nameof(Updates));
@@ -701,14 +903,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         ToolGroups.Clear();
         var query = _snapshot.Tools.Where(x => !x.ToolId.StartsWith("windows-reboot", StringComparison.OrdinalIgnoreCase));
+        query = query.Where(x => IsPersonalCatalog ? IsPersonalApp(x) : x.Tool?.IsDesktopApp != true);
         query = ToolFilterMode switch
         {
             "missing" => query.Where(x => x.Status is ToolStatus.Missing_Recommended or ToolStatus.Missing_Optional),
             "outdated" => query.Where(x => x.Status == ToolStatus.Installed_Outdated),
-            "errors" => query.Where(x => x.Status is ToolStatus.Broken or ToolStatus.Installed_NotOnPath or ToolStatus.AuthNeeded or ToolStatus.RebootNeeded),
+            "errors" => query.Where(x => x.RequiresAttention),
             "installed" => query.Where(x => x.Status is ToolStatus.Installed_Current or ToolStatus.Installed_Outdated or ToolStatus.Installed_NotOnPath),
             "optional" => query.Where(x => x.IsOptional),
-            "selected" => query.Where(x => x.IsRecommendedForGoal || x.IsRequiredForGoal),
+            "selected" => query.Where(x => BatchSelection.Contains(x.ToolId)),
+            "recommended" => query.Where(x => x.IsRecommendedForGoal || x.IsRequiredForGoal),
             _ => query
         };
 
@@ -717,24 +921,57 @@ public sealed class MainViewModel : INotifyPropertyChanged
             var filter = ToolFilter.Trim();
             query = query.Where(x =>
                 x.DisplayName.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
-                x.Category.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
+                CatalogCategory(x).Contains(filter, StringComparison.OrdinalIgnoreCase) ||
                 x.StatusText.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
                 (x.Tool?.Description.Contains(filter, StringComparison.OrdinalIgnoreCase) ?? false));
         }
 
-        foreach (var group in query.GroupBy(x => x.Category))
+        var selection = BatchSelection;
+        foreach (var group in query.GroupBy(CatalogCategory)
+                     .OrderBy(x => IsPersonalCatalog ? x.Key : "", StringComparer.CurrentCultureIgnoreCase))
         {
             ToolGroups.Add(new ToolCategoryGroup
             {
                 Name = $"{group.Key} ({group.Count()})",
-                Tools = new ObservableCollection<ToolScanResult>(group)
+                Rows = group.OrderBy(x => IsPersonalCatalog ? x.DisplayName : "", StringComparer.CurrentCultureIgnoreCase)
+                    .Select(result => new CatalogRow(result, result.Tool is not null, selection.Contains(result.ToolId),
+                        isSelected => SetBatchSelection(selection, result.ToolId, isSelected)))
+                    .ToList()
             });
         }
     }
 
-    private static string ShortNextAction(string value)
+    private string CatalogCategory(ToolScanResult result) => IsPersonalCatalog && result.ToolId == "7zip" ? "Utilities" : result.Category;
+
+    private static bool IsPersonalApp(ToolScanResult result) => result.Tool?.IsDesktopApp == true || result.ToolId == "7zip";
+
+    private bool CanBatchInstall(ToolScanResult result) =>
+        result.CanAutoInstall && result.Tool is not null && (result.IsWebApp || _operations.BuildInstallCommand(result.Tool) is not null);
+
+    private void SetBatchSelection(HashSet<string> selection, string toolId, bool selected)
     {
-        return value.Length <= 26 ? value : value[..26] + "...";
+        if (selected)
+        {
+            selection.Add(toolId);
+        }
+        else
+        {
+            selection.Remove(toolId);
+        }
+
+        NotifyBatchSelection();
+        if (ToolFilterMode == "selected")
+        {
+            RefreshToolGroups();
+        }
+    }
+
+    private void NotifyBatchSelection()
+    {
+        OnPropertyChanged(nameof(BatchSelectionSummary));
+        ((AsyncRelayCommand)InstallSelectedCommand).RaiseCanExecuteChanged();
+        ((RelayCommand)SaveProfileCommand).RaiseCanExecuteChanged();
+        ((RelayCommand)LoadProfileCommand).RaiseCanExecuteChanged();
     }
 
     private void NotifyDashboardBindings()
@@ -806,6 +1043,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
             ExportSummaryCommand,
             OpenReportFolderCommand,
             InstallToolCommand,
+            InstallSelectedCommand,
+            SaveProfileCommand,
+            LoadProfileCommand,
+            OpenCatalogLinkCommand,
             UpdateToolCommand,
             RepairToolCommand,
             FixPathCommand,

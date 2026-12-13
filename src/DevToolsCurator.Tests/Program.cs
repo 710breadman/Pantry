@@ -6,7 +6,10 @@ var tests = new List<(string Name, Func<Task> Test)>
     ("catalog parses and Best Dev Stack is curated", CatalogParses),
     ("catalog schema and semantic validation are enforced", CatalogSchemaValidation),
     ("native and legacy catalog boundary is explicit", CatalogCompatibilityBoundary),
+    ("desktop apps have independent install routes", DesktopAppInstallRoutes),
+    ("installed snapshots round-trip app and tool IDs", SetupProfilesRoundTrip),
     ("version parsing is stable", VersionParsing),
+    ("Terminal detection skips legacy version commands", TerminalDetectionSkipsVersionCommand),
     ("PATH append avoids duplicates", PathAppendAvoidsDuplicates),
     ("PATH repair service appends parent directory once", PathRepairServiceAppendsOnce),
     ("effective PATH includes persisted machine/user PATH", EffectivePathIncludesPersistedPath),
@@ -130,18 +133,301 @@ static async Task CatalogCompatibilityBoundary()
     var nativeOnly = nativeIds.Where(x => !legacySet.Contains(x)).Order(StringComparer.OrdinalIgnoreCase).ToList();
     var expectedNativeOnly = new[]
     {
+        "1password",
         "adb",
+        "amd-adrenalin",
         "android-sdk",
         "android-studio",
+        "anydesk",
+        "anythingllm",
+        "apple-music",
+        "apple-tv",
+        "asus-armoury-crate",
+        "audacity",
+        "balenaetcher",
+        "battlenet",
+        "bitwarden",
+        "brave",
+        "calibre",
+        "cdisplayex",
+        "chatgpt",
+        "cherry-studio",
+        "chrome",
+        "claude",
+        "corsair-icue",
+        "cpu-z",
+        "crystaldiskinfo",
+        "cursor",
+        "dbeaver",
+        "deezer",
+        "deluge",
+        "discord",
+        "disney-plus",
         "dotnet-format",
+        "dropbox",
+        "duplicati",
+        "ea-app",
+        "edge",
+        "emudeck",
+        "epic-games-launcher",
+        "fan-control",
+        "fedora-media-writer",
+        "firefox",
+        "flow-launcher",
+        "gemini",
+        "gigabyte-control-center",
+        "gog-galaxy",
+        "google-drive",
+        "gpu-z",
+        "handbrake",
+        "hbo-max",
+        "hermes-agent",
+        "heroic-games-launcher",
+        "hulu",
+        "hwinfo",
+        "hyper-v",
+        "insomnia",
+        "intel-graphics-software",
+        "itch",
+        "jan",
+        "jetbrains-toolbox",
+        "keepassxc",
+        "kindle",
+        "koodo-reader",
+        "kopia",
+        "le-chat",
+        "libreoffice",
+        "lm-studio",
+        "localsend",
+        "logitech-g-hub",
+        "mega",
+        "microsoft-365",
+        "microsoft-copilot",
+        "moonlight",
+        "mpv-net",
+        "msi-center",
+        "mullvad",
+        "multipass",
+        "musicbee",
+        "neovim",
+        "netflix",
         "nodejs-lts",
+        "nomachine",
+        "nordvpn",
+        "notebooklm",
+        "notepad-plus-plus",
+        "nvidia-app",
+        "obs-studio",
+        "obsidian",
+        "occt",
+        "ollama",
+        "onedrive",
+        "onlyoffice",
+        "openclaw",
+        "openrgb",
+        "opera",
+        "paint-net",
+        "pandora",
+        "paramount-plus",
+        "parsec",
+        "pdf24",
+        "peacock",
+        "perplexity",
+        "picotorrent",
+        "playnite",
+        "plex",
+        "pluto-tv",
+        "podman-desktop",
+        "postman",
+        "prime-video",
+        "proton-drive",
+        "proton-vpn",
         "py-launcher",
         "python3",
-        "wsl2"
+        "qbittorrent",
+        "qemu",
+        "raspberry-pi-imager",
+        "razer-chroma",
+        "razer-synapse",
+        "readera",
+        "readest",
+        "realvnc-viewer",
+        "rockstar-games-launcher",
+        "roku-channel",
+        "rufus",
+        "rustdesk",
+        "sharex",
+        "signal",
+        "signalrgb",
+        "slack",
+        "sling-tv",
+        "soundcloud",
+        "spotify",
+        "steam",
+        "steelseries-gg",
+        "sumatrapdf",
+        "surfshark",
+        "syncthing",
+        "tailscale",
+        "teams",
+        "teamviewer",
+        "telegram",
+        "thorium-reader",
+        "thunderbird",
+        "tidal",
+        "tightvnc",
+        "transmission",
+        "tubi",
+        "twitch",
+        "ubisoft-connect",
+        "vagrant",
+        "ventoy",
+        "virtualbox",
+        "vivaldi",
+        "vizio-watchfree-plus",
+        "vlc",
+        "vmware-workstation",
+        "whatsapp",
+        "winaero-tweaker",
+        "windirstat",
+        "windows-app",
+        "windows-sandbox",
+        "winhanced",
+        "winscp",
+        "wireguard",
+        "wiztree",
+        "wsl2",
+        "xbox-app",
+        "yacreader",
+        "youtube",
+        "youtube-music",
+        "youtube-tv",
+        "zoom"
     };
     Assert(nativeOnly.SequenceEqual(expectedNativeOnly, StringComparer.OrdinalIgnoreCase),
         "native-only catalog boundary changed; update both CATALOGS.md and this contract test intentionally");
     Assert(nativeIds.Count(x => legacySet.Contains(x)) >= 40, "catalog overlap unexpectedly dropped below 40 IDs");
+}
+
+static async Task DesktopAppInstallRoutes()
+{
+    var catalog = await LoadCatalog();
+    var operations = new ToolOperationService();
+    var xbox = catalog.Tools.Single(x => x.ToolId == "xbox-app");
+    var install = operations.BuildInstallCommand(xbox);
+    Assert(xbox.IsDesktopApp && install?.Arguments.SequenceEqual(
+        ["install", "--id", "9MV0B5HZVK9Z", "--exact", "--source", "msstore", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"]) == true,
+        "Xbox installs using its exact Microsoft Store product ID");
+    Assert(operations.BuildUpdateCommand(xbox)?.Arguments.Contains("msstore") == true,
+        "Xbox updates must also use the Microsoft Store source");
+
+    var winhanced = catalog.Tools.Single(x => x.ToolId == "winhanced");
+    var missing = new ToolScanResult { Tool = winhanced, Status = ToolStatus.Missing_Optional };
+    Assert(missing.CanDownload && !missing.CanAutoInstall && operations.BuildInstallCommand(winhanced) is null,
+        "Winhanced should expose the official download without a queue command");
+
+    var youtube = catalog.Tools.Single(x => x.ToolId == "youtube");
+    Assert(youtube.InstallMethod == "web-app" && operations.BuildInstallCommand(youtube) is null
+        && operations.BuildUpdateCommand(youtube) is null, "YouTube uses an app shortcut rather than a package");
+    Assert(Path.GetFileName(WebAppShortcut.GetPath(youtube, Path.GetTempPath())) == "YouTube.lnk",
+        "YouTube should have a named Start menu icon");
+
+    var readEra = catalog.Tools.Single(x => x.ToolId == "readera");
+    var website = await new ToolDetector().ScanAsync(readEra, new DetectionOptions());
+    Assert(website.CanOpenWebsite && !website.CanInstall && website.StatusText == "Website",
+        "companion-platform links should not appear as Windows installs");
+
+    var parsec = catalog.Tools.Single(x => x.ToolId == "parsec");
+    Assert(parsec.Category == "Remote desktop" && operations.BuildInstallCommand(parsec)?.Arguments.Contains("Parsec.Parsec") == true,
+        "Parsec should appear under Remote desktop with its verified WinGet package");
+    Assert(catalog.Tools.Single(x => x.ToolId == "virtualbox").Category == "Virtual machines",
+        "VirtualBox should appear under Virtual machines");
+
+    var hermes = catalog.Tools.Single(x => x.ToolId == "hermes-agent");
+    Assert(operations.BuildInstallCommand(hermes)?.Arguments.Contains("9PMXK8CZC7KR") == true && hermes.WingetSource == "msstore",
+        "Hermes Agent should use its official Microsoft Store package");
+    Assert(new[] { "qbittorrent", "picotorrent" }.All(id => catalog.Tools.Single(x => x.ToolId == id).Category == "File sharing"),
+        "both torrent clients should appear under File sharing");
+
+    var plan = new GoalPlanner().BuildPlan(catalog, new WizardSelection { InstallStyle = InstallStyle.FullPowerUser });
+    var planned = plan.RequiredTools.Concat(plan.RecommendedTools).Concat(plan.OptionalTools).ToHashSet();
+    Assert(!catalog.Tools.Any(x => x.IsDesktopApp && planned.Contains(x.ToolId)),
+        "desktop app selections belong to PC setup, even with the full developer profile");
+}
+
+static async Task TerminalDetectionSkipsVersionCommand()
+{
+    var tool = new ToolDefinition
+    {
+        ToolId = "windows-terminal",
+        Detection = new DetectionDefinition
+        {
+            Executables = ["cmd.exe"],
+            VersionCommands = [new VersionCommandDefinition { Executable = "cmd.exe", Arguments = ["/d", "/c", "exit", "42"] }]
+        }
+    };
+    var result = await new ToolDetector().ScanAsync(tool, RecommendedPlan(tool.ToolId));
+    Assert(result.Status == ToolStatus.Installed_Current, "Terminal should be detected without executing a legacy version probe");
+}
+
+static Task SetupProfilesRoundTrip()
+{
+    var folder = Directory.CreateTempSubdirectory("pantry-profile-test");
+    var path = Path.Combine(folder.FullName, "My PC.pantry-profile.json");
+    try
+    {
+        SetupProfileFile.Save(path, ["steam", "firefox", "steam"], ["powershell7", "nodejs-lts"]);
+        var snapshot = SetupProfileFile.Load(path);
+        Assert(snapshot.FormatVersion == 2 && snapshot.AppIds.SequenceEqual(["firefox", "steam"])
+            && snapshot.ToolIds?.SequenceEqual(["nodejs-lts", "powershell7"]) == true,
+            "snapshots should preserve unique app and tool IDs");
+
+        using (var json = JsonDocument.Parse(File.ReadAllText(path)))
+        {
+            Assert(json.RootElement.EnumerateObject().Select(x => x.Name).SequenceEqual(["format_version", "app_ids", "tool_ids"]),
+                "profiles should contain a format version and catalog IDs only");
+        }
+
+        SetupProfileFile.Save(path, [], ["git"]);
+        snapshot = SetupProfileFile.Load(path);
+        Assert(snapshot.AppIds.Length == 0 && snapshot.ToolIds?.SequenceEqual(["git"]) == true,
+            "a tools-only snapshot should replace the previous profile");
+
+        File.WriteAllText(path, """{"format_version":1,"app_ids":["steam"]}""");
+        var legacy = SetupProfileFile.Load(path);
+        Assert(legacy.AppIds.SequenceEqual(["steam"]) && legacy.ToolIds is null, "app-only profiles must keep loading");
+
+        Assert(SetupProfileFile.IsDetectedInstallation(new ToolScanResult { Tool = new ToolDefinition(), Status = ToolStatus.Installed_NotOnPath }),
+            "detected software should be captured even without PATH");
+        Assert(!SetupProfileFile.IsDetectedInstallation(new ToolScanResult { Tool = new ToolDefinition(), Status = ToolStatus.Missing_Recommended }),
+            "missing software must stay out of an installed snapshot");
+        File.WriteAllText(path, """{"format_version":1,"app_ids":["../../run"]}""");
+        try
+        {
+            SetupProfileFile.Load(path);
+            throw new Exception("invalid IDs must be rejected");
+        }
+        catch (InvalidDataException)
+        {
+        }
+
+        File.WriteAllText(path, """{"format_version":99,"app_ids":["steam"]}""");
+        try
+        {
+            SetupProfileFile.Load(path);
+            throw new Exception("unknown versions must be rejected");
+        }
+        catch (InvalidDataException)
+        {
+        }
+    }
+    finally
+    {
+        File.Delete(path);
+        folder.Delete();
+    }
+
+    return Task.CompletedTask;
 }
 
 static Task VersionParsing()
@@ -526,7 +812,9 @@ static async Task ReportWriterEmitsFiles()
             Tools =
             [
                 new ToolScanResult { ToolId = "git", DisplayName = "Git", Category = "System Core", Status = ToolStatus.Installed_Current, Version = "2.51.0" },
-                new ToolScanResult { ToolId = "gh", DisplayName = "GitHub CLI", Category = "GitHub Workflow", Status = ToolStatus.AuthNeeded, Diagnostic = "Run gh auth login" }
+                new ToolScanResult { ToolId = "gh", DisplayName = "GitHub CLI", Category = "GitHub Workflow", Status = ToolStatus.AuthNeeded, Diagnostic = "Run gh auth login" },
+                new ToolScanResult { ToolId = "ruff", DisplayName = "Ruff", Status = ToolStatus.Missing_Recommended, Diagnostic = "Install Ruff" },
+                new ToolScanResult { ToolId = "windows-reboot", DisplayName = "Windows restart", Status = ToolStatus.RebootNeeded, Diagnostic = "Restart Windows" }
             ],
             Summary = new DashboardSummary { ReadinessScore = 50, TotalTools = 2, InstalledCurrent = 1, AuthNeeded = 1, RecommendedNextAction = "Run gh auth login" },
             Issues = ["GitHub CLI: Run gh auth login"],
@@ -534,7 +822,9 @@ static async Task ReportWriterEmitsFiles()
         };
         await new ReportWriter(temp.FullName).WriteAsync(snapshot, new InstallPlan { GoalProfileName = "Test" });
         var reportDir = Path.Combine(temp.FullName, "devtools_setup_report");
-        Assert(File.Exists(Path.Combine(reportDir, "summary.md")), "summary.md should exist");
+        var summary = await File.ReadAllTextAsync(Path.Combine(reportDir, "summary.md"));
+        Assert(summary.Contains("Run gh auth login") && summary.Contains("Restart Windows"), "action and reboot notices must remain");
+        Assert(!summary.Contains("Install Ruff"), "missing software should stay out of the action list");
         Assert(File.Exists(Path.Combine(reportDir, "tools.csv")), "tools.csv should exist");
         Assert(File.Exists(Path.Combine(reportDir, "issues.json")), "issues.json should exist");
         Assert(File.Exists(Path.Combine(reportDir, "install_plan.json")), "install_plan.json should exist");

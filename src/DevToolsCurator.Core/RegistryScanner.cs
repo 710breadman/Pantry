@@ -24,7 +24,7 @@ public sealed class RegistryScanner
 
     public IReadOnlyList<RegistryInstallEntry> Entries => _entries.Value;
 
-    public RegistryInstallEntry? FindByPatterns(IEnumerable<string> patterns)
+    public RegistryInstallEntry? FindByPatterns(IEnumerable<string> patterns, bool exactDisplayName = false)
     {
         var patternList = patterns.Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
         if (patternList.Count == 0)
@@ -34,8 +34,10 @@ public sealed class RegistryScanner
 
         return Entries.FirstOrDefault(entry =>
             patternList.Any(pattern =>
-                entry.DisplayName.Contains(pattern, StringComparison.OrdinalIgnoreCase) ||
-                entry.Publisher.Contains(pattern, StringComparison.OrdinalIgnoreCase)));
+                exactDisplayName
+                    ? entry.DisplayName.Equals(pattern, StringComparison.OrdinalIgnoreCase)
+                    : entry.DisplayName.Contains(pattern, StringComparison.OrdinalIgnoreCase) ||
+                      entry.Publisher.Contains(pattern, StringComparison.OrdinalIgnoreCase)));
     }
 
     private static List<RegistryInstallEntry> LoadEntries()

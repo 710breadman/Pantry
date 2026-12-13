@@ -8,8 +8,8 @@
         Width="1320"
         MinHeight="720"
         MinWidth="1040"
-        Background="#0B0F17"
-        Foreground="#E6EDF3"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource AppTextBrush}"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <app:ViewVisibilityConverter x:Key="ViewVisibility" />
@@ -18,18 +18,14 @@
         <app:StatusBrushConverter x:Key="StatusBrush" />
         <app:StatusIconConverter x:Key="StatusIcon" />
 
-        <SolidColorBrush x:Key="PanelBrush" Color="#111827" />
-        <SolidColorBrush x:Key="PanelAltBrush" Color="#172033" />
-        <SolidColorBrush x:Key="BorderBrushSoft" Color="#263244" />
-        <SolidColorBrush x:Key="TextMutedBrush" Color="#9AA6B2" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#58A6FF" />
 
         <Style TargetType="Button">
-            <Setter Property="Foreground" Value="#E6EDF3" />
-            <Setter Property="Background" Value="#1E293B" />
-            <Setter Property="BorderBrush" Value="#334155" />
+            <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="14,9" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="Margin" Value="0,0,8,8" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="Cursor" Value="Hand" />
@@ -40,11 +36,11 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="6">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#263750" />
+                                <Setter Property="Opacity" Value="0.82" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45" />
@@ -64,13 +60,14 @@
         </Style>
 
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Background" Value="#2563EB" />
-            <Setter Property="BorderBrush" Value="#3B82F6" />
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderBrush}" />
         </Style>
 
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+            <Setter Property="Background" Value="{DynamicResource AppPanelBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SoftBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="18" />
@@ -78,8 +75,8 @@
         </Style>
 
         <DataTemplate x:Key="ToolRowTemplate">
-            <Border Background="#101826"
-                    BorderBrush="#263244"
+            <Border Background="{DynamicResource RowBrush}"
+                    BorderBrush="{DynamicResource SoftBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="6"
                     Margin="0,0,0,8"
@@ -108,25 +105,34 @@
 
                     <StackPanel Grid.Column="1" Margin="6,0,16,0">
                         <TextBlock Text="{Binding DisplayName}" FontSize="15" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding Tool.Description}" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Tool.Description}" Foreground="{DynamicResource AppMutedTextBrush}" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" Margin="0,0,16,0">
-                        <TextBlock Text="{Binding StatusText}" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding Version}" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource AppTextBrush}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Version}" Foreground="{DynamicResource AppMutedTextBrush}" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="3" Margin="0,0,16,0">
-                        <TextBlock Text="{Binding DetectedPath}" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding DetectionSource}" Foreground="{StaticResource TextMutedBrush}" />
+                        <TextBlock Text="{Binding DetectedPath}" Foreground="{DynamicResource AppMutedTextBrush}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding DetectionSource}" Foreground="{DynamicResource AppMutedTextBrush}" />
                     </StackPanel>
 
                     <WrapPanel Grid.Column="4" VerticalAlignment="Center">
-                        <Button Content="Install"
-                                Visibility="{Binding CanInstall, Converter={StaticResource BoolToVisibility}}"
+                        <Button Content="{Binding InstallActionText}"
+                                Visibility="{Binding CanAutoInstall, Converter={StaticResource BoolToVisibility}}"
                                 Command="{Binding DataContext.InstallToolCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                 CommandParameter="{Binding}"
-                                ToolTip="Install this missing tool." />
+                                ToolTip="Install this app, tool, or Start menu shortcut." />
+                        <Button Content="Download"
+                                Visibility="{Binding CanDownload, Converter={StaticResource BoolToVisibility}}"
+                                Command="{Binding DataContext.OpenCatalogLinkCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                CommandParameter="{Binding}"
+                                ToolTip="Open the publisher's download page." />
+                        <Button Content="Open website"
+                                Visibility="{Binding CanOpenWebsite, Converter={StaticResource BoolToVisibility}}"
+                                Command="{Binding DataContext.OpenCatalogLinkCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                CommandParameter="{Binding}" />
                         <Button Content="Update"
                                 Visibility="{Binding CanUpdate, Converter={StaticResource BoolToVisibility}}"
                                 Command="{Binding DataContext.UpdateToolCommand, RelativeSource={RelativeSource AncestorType=Window}}"
@@ -155,6 +161,30 @@
                 </Grid>
             </Border>
         </DataTemplate>
+
+        <DataTemplate x:Key="CatalogRowTemplate">
+            <DockPanel>
+                <CheckBox DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,8"
+                          AutomationProperties.Name="{Binding Result.DisplayName}"
+                          ToolTip="Include in your selection"
+                          IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                    <CheckBox.Style>
+                        <Style TargetType="CheckBox">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CanSelect}" Value="False">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding DataContext.IsBusy, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </CheckBox.Style>
+                </CheckBox>
+                <ContentControl Content="{Binding Result}" ContentTemplate="{StaticResource ToolRowTemplate}"
+                                HorizontalContentAlignment="Stretch" />
+            </DockPanel>
+        </DataTemplate>
     </Window.Resources>
 
     <Grid>
@@ -163,18 +193,19 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0" Background="#0F172A" BorderBrush="#1F2937" BorderThickness="0,0,1,0" Padding="18">
-            <DockPanel>
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource SidebarBorderBrush}" BorderThickness="0,0,1,0" Padding="18">
+            <DockPanel LastChildFill="False">
+                <Button DockPanel.Dock="Bottom" x:Name="ThemeToggle" Click="ThemeToggle_OnClick"
+                        HorizontalAlignment="Left" Margin="0" />
                 <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Text="Recipe" FontSize="24" FontWeight="Bold" />
-                    <TextBlock Text="Card" FontSize="24" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
-                    <TextBlock Text="{Binding StatusMessage}" Margin="0,12,0,18" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="The Pantry" FontSize="24" FontWeight="Bold" />
+                    <TextBlock Text="{Binding StatusMessage}" Margin="0,12,0,18" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
                     <ProgressBar Height="4" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Top" Margin="0,28,0,0">
                     <Button Style="{StaticResource NavButton}" Content="Dashboard" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" />
-                    <Button Style="{StaticResource NavButton}" Content="Wizard" Command="{Binding StartWizardCommand}" />
+                    <Button Style="{StaticResource NavButton}" Content="New PC Setup" Command="{Binding NavigateCommand}" CommandParameter="New PC Setup" />
                     <Button Style="{StaticResource NavButton}" Content="Tools" Command="{Binding NavigateCommand}" CommandParameter="Tools" />
                     <Button Style="{StaticResource NavButton}" Content="Updates" Command="{Binding NavigateCommand}" CommandParameter="Updates" />
                     <Button Style="{StaticResource NavButton}" Content="Issues" Command="{Binding NavigateCommand}" CommandParameter="Issues" />
@@ -189,17 +220,23 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <DockPanel Grid.Row="0" Margin="0,0,0,18">
-                <StackPanel>
-                    <TextBlock Text="{Binding CurrentView}" FontSize="30" FontWeight="Bold" />
-                    <TextBlock Text="Accurate Windows 11 developer-environment detection, guidance, and safe installs." Foreground="{StaticResource TextMutedBrush}" />
-                </StackPanel>
-                <Button DockPanel.Dock="Right" Content="Export Summary" Command="{Binding ExportSummaryCommand}" HorizontalAlignment="Right" />
-            </DockPanel>
+            <TextBlock Grid.Row="0" Margin="0,0,0,18" Text="{Binding CurrentView}" FontSize="30" FontWeight="Bold" />
 
             <Grid Grid.Row="1">
                 <ScrollViewer Visibility="{Binding CurrentView, Converter={StaticResource ViewVisibility}, ConverterParameter=Dashboard}" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Set up this PC" FontSize="22" FontWeight="SemiBold" />
+                                <TextBlock Text="Choose everyday apps or build a development setup." Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,6,0,16" TextWrapping="Wrap" />
+                                <WrapPanel>
+                                    <Button Style="{StaticResource PrimaryButton}" Content="Choose apps" Command="{Binding NavigateCommand}" CommandParameter="New PC Setup" />
+                                    <Button Content="Developer setup wizard" Command="{Binding StartWizardCommand}" />
+                                    <Button Content="Rescan" Command="{Binding RescanCommand}" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
                         <ItemsControl ItemsSource="{Binding Cards}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -210,43 +247,40 @@
                                 <DataTemplate>
                                     <Border Style="{StaticResource Card}">
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextMutedBrush}" FontSize="13" />
+                                            <TextBlock Text="{Binding Title}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="13" />
                                             <TextBlock Text="{Binding Value}" FontSize="28" FontWeight="Bold" Margin="0,7,0,4" TextWrapping="Wrap" />
-                                            <TextBlock Text="{Binding Detail}" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="One-click Actions" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
-                                <WrapPanel>
-                                    <Button Style="{StaticResource PrimaryButton}" Content="Start Wizard" Command="{Binding StartWizardCommand}" />
-                                    <Button Content="Install Recommended" Command="{Binding InstallRecommendedCommand}" />
-                                    <Button Content="Update Installed" Command="{Binding UpdateInstalledCommand}" />
-                                    <Button Content="Repair Issues" Command="{Binding RepairIssuesCommand}" />
-                                    <Button Content="Rescan" Command="{Binding RescanCommand}" />
-                                </WrapPanel>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Selected Tool" FontSize="18" FontWeight="SemiBold" />
-                                <TextBlock Text="{Binding SelectedToolDetails}" Margin="0,10,0,0" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </Border>
                     </StackPanel>
                 </ScrollViewer>
 
-                <Grid Visibility="{Binding CurrentView, Converter={StaticResource ViewVisibility}, ConverterParameter=Tools}">
+                <Grid Visibility="{Binding CurrentView, Converter={StaticResource ViewVisibility}, ConverterParameter=Tools|New PC Setup}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2.2*" />
                         <ColumnDefinition Width="1*" />
                     </Grid.ColumnDefinitions>
-                    <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.ColumnSpan="2" Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <DockPanel LastChildFill="False">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Review and install"
+                                    Command="{Binding InstallSelectedCommand}" Margin="0" />
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,8,0">
+                                <Button Content="Save Profile" Command="{Binding SaveProfileCommand}" ToolTip="Review and save a snapshot of detected apps and developer tools." Margin="0,0,8,0" />
+                                <Button Content="Load Profile" Command="{Binding LoadProfileCommand}" Margin="0" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding BatchSelectionSummary}" Foreground="{DynamicResource AppMutedTextBrush}"
+                                       TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        </DockPanel>
+                    </Border>
+                    <ScrollViewer Grid.Row="1" Grid.Column="0" VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <Border Style="{StaticResource Card}" Margin="0,0,14,14">
                                 <Grid>
@@ -255,39 +289,46 @@
                                         <ColumnDefinition Width="180" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBox Text="{Binding ToolFilter, UpdateSourceTrigger=PropertyChanged}"
-                                             Background="#0B1220"
-                                             Foreground="#E6EDF3"
-                                             BorderBrush="#334155"
+                                    <StackPanel>
+                                        <TextBlock Text="Search" Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,0,0,5" />
+                                        <TextBox AutomationProperties.Name="Search catalog"
+                                             ToolTip="Search by app, tool, or category"
+                                             Text="{Binding ToolFilter, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="{DynamicResource InputBrush}"
+                                             Foreground="{DynamicResource AppTextBrush}"
+                                             BorderBrush="{DynamicResource AppBorderBrush}"
                                              Padding="10"
                                              FontSize="14" />
-                                    <ComboBox Grid.Column="1"
+                                    </StackPanel>
+                                    <ComboBox Grid.Column="1" VerticalAlignment="Bottom"
                                               ItemsSource="{Binding ToolFilterModes}"
                                               SelectedItem="{Binding ToolFilterMode, Mode=TwoWay}"
                                               Margin="12,0,0,0"
-                                              Background="#111827"
-                                              Foreground="#E6EDF3"
+                                              Background="{DynamicResource AppPanelBrush}"
+                                              Foreground="{DynamicResource AppTextBrush}"
                                               Padding="8" />
-                                    <Button Grid.Column="2" Content="Rescan" Command="{Binding RescanCommand}" Margin="12,0,0,0" />
+                                    <Button Grid.Column="2" VerticalAlignment="Bottom" Content="Rescan" Command="{Binding RescanCommand}" Margin="12,0,0,0" />
                                 </Grid>
                             </Border>
                             <ItemsControl ItemsSource="{Binding ToolGroups}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Expander Header="{Binding Name}" IsExpanded="True" Foreground="#E6EDF3" Margin="0,0,14,12">
-                                            <ItemsControl ItemsSource="{Binding Tools}" ItemTemplate="{StaticResource ToolRowTemplate}" />
+                                        <Expander Header="{Binding Name}" IsExpanded="{Binding DataContext.ExpandCatalogGroups, RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,14,12">
+                                            <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource CatalogRowTemplate}" />
                                         </Expander>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
                     </ScrollViewer>
-                    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <TextBlock Text="Details" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding SelectedToolDetails}" Margin="0,10,0,0" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedToolDetails}" Margin="0,10,0,0" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
                             <Button Content="Copy Diagnostics" Command="{Binding CopyDiagnosticsCommand}" Margin="0,16,0,0" />
                         </StackPanel>
+                        </ScrollViewer>
                     </Border>
                 </Grid>
 
@@ -296,7 +337,7 @@
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
                                 <TextBlock Text="Updates Available" FontSize="22" FontWeight="Bold" />
-                                <TextBlock Text="Only installed tools with a known update path appear here." Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,16" />
+                                <TextBlock Text="Only installed tools with a known update path appear here." Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,4,0,16" />
                                 <Button Content="Update Installed" Command="{Binding UpdateInstalledCommand}" HorizontalAlignment="Left" />
                             </StackPanel>
                         </Border>
@@ -308,8 +349,8 @@
                     <StackPanel>
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
-                                <TextBlock Text="Issues To Fix" FontSize="22" FontWeight="Bold" />
-                                <TextBlock Text="Missing recommended tools, PATH issues, broken validations, auth actions, and reboot signals." Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,16" />
+                                <TextBlock Text="Actions needed" FontSize="22" FontWeight="Bold" />
+                                <TextBlock Text="Review sign-ins, broken installs, PATH issues, and pending Windows restarts." Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,4,0,16" />
                                 <WrapPanel>
                                     <Button Content="Repair Issues" Command="{Binding RepairIssuesCommand}" />
                                     <Button Content="Copy Diagnostics" Command="{Binding CopyDiagnosticsCommand}" />
@@ -321,7 +362,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Style="{StaticResource Card}">
-                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" />
+                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource AppMutedTextBrush}" />
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -334,7 +375,7 @@
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
                                 <TextBlock Text="Reports" FontSize="22" FontWeight="Bold" />
-                                <TextBlock Text="Creates summary.md, tools.csv, issues.json, install_plan.json, last_scan.json, and repair_suggestions.md." Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,18" TextWrapping="Wrap" />
+                                <TextBlock Text="Creates summary.md, tools.csv, issues.json, install_plan.json, last_scan.json, and repair_suggestions.md." Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,6,0,18" TextWrapping="Wrap" />
                                 <WrapPanel>
                                     <Button Style="{StaticResource PrimaryButton}" Content="Export Summary" Command="{Binding ExportSummaryCommand}" />
                                     <Button Content="Open Report Folder" Command="{Binding OpenReportFolderCommand}" />
@@ -348,7 +389,7 @@
                                 <ItemsControl ItemsSource="{Binding EventStream}" Margin="0,10,0,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding}" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                                            <TextBlock Text="{Binding}" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4" />
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>

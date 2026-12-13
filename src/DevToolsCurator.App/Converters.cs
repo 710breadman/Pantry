@@ -10,7 +10,7 @@ public sealed class ViewVisibilityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        return string.Equals(value?.ToString(), parameter?.ToString(), StringComparison.OrdinalIgnoreCase)
+        return parameter is string views && views.Split('|').Contains(value?.ToString(), StringComparer.OrdinalIgnoreCase)
             ? Visibility.Visible
             : Visibility.Collapsed;
     }

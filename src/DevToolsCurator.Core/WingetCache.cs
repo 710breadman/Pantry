@@ -70,14 +70,14 @@ public sealed class WingetCache
         return _upgrades;
     }
 
-    public async Task<bool> ValidateIdAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<bool> ValidateIdAsync(string id, CancellationToken cancellationToken = default, string source = "winget")
     {
         if (string.IsNullOrWhiteSpace(id) || !WingetAvailable)
         {
             return false;
         }
 
-        var result = await _runner.RunAsync("winget.exe", ["show", "--id", id, "--exact", "--accept-source-agreements", "--disable-interactivity"], TimeSpan.FromSeconds(20), cancellationToken);
+        var result = await _runner.RunAsync("winget.exe", ["show", "--id", id, "--exact", "--source", source, "--accept-source-agreements", "--disable-interactivity"], TimeSpan.FromSeconds(20), cancellationToken);
         return result.Success;
     }
 
@@ -226,9 +226,11 @@ public sealed class WingetCache
 
     private static WingetPackageRow? FindMatch(IEnumerable<WingetPackageRow> rows, ToolDefinition tool)
     {
-        return rows.FirstOrDefault(row =>
-            tool.WingetIds.Any(id => row.Id.Equals(id, StringComparison.OrdinalIgnoreCase)) ||
-            tool.Detection.WingetNames.Any(name => row.Name.Contains(name, StringComparison.OrdinalIgnoreCase)) ||
-            tool.Detection.WingetNames.Any(name => row.Id.Contains(name, StringComparison.OrdinalIgnoreCase)));
+        var exactId = rows.FirstOrDefault(row =>
+            tool.WingetIds.Contains(row.Id, StringComparer.OrdinalIgnoreCase));
+        return exactId ?? rows.FirstOrDefault(row => tool.Detection.WingetNames.Any(name =>
+            tool.IsDesktopApp
+                ? row.Name.Equals(name, StringComparison.OrdinalIgnoreCase) || row.Id.Equals(name, StringComparison.OrdinalIgnoreCase)
+                : row.Name.Contains(name, StringComparison.OrdinalIgnoreCase) || row.Id.Contains(name, StringComparison.OrdinalIgnoreCase)));
     }
 }

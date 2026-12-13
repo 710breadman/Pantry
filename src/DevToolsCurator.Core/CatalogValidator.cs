@@ -15,12 +15,14 @@ public static partial class CatalogValidator
     private static readonly HashSet<string> InstallMethods = new(StringComparer.Ordinal)
     {
         "builtin",
+        "link",
         "manual",
         "npm-global",
         "pipx",
         "python-user",
         "windows-feature",
-        "winget"
+        "winget",
+        "web-app"
     };
 
     private static readonly HashSet<string> InstallTiers = new(StringComparer.Ordinal)
@@ -117,6 +119,11 @@ public static partial class CatalogValidator
             errors.Add($"tool '{label}' importance_score must be between 0 and 100.");
         }
 
+        if (tool.WingetSource is not ("winget" or "msstore"))
+        {
+            errors.Add($"tool '{label}' has unsupported winget_source '{tool.WingetSource}'.");
+        }
+
         if (tool.InstallMethod == "winget" && tool.WingetIds.Count == 0)
         {
             errors.Add($"tool '{label}' uses winget but has no winget_ids.");
@@ -128,6 +135,11 @@ public static partial class CatalogValidator
             {
                 errors.Add($"tool '{label}' fallback URL must be absolute HTTPS: '{url}'.");
             }
+        }
+
+        if (tool.InstallMethod is ("link" or "web-app") && (!tool.IsDesktopApp || tool.FallbackUrls.Count == 0 || tool.WingetIds.Count > 0))
+        {
+            errors.Add($"tool '{label}' links must be app entries with a URL and no package ID.");
         }
 
         ValidateDetection(tool, label, errors);
@@ -142,13 +154,14 @@ public static partial class CatalogValidator
         RequireUnique(detection.EnvVars, $"tool '{label}'.detection.env_vars", errors);
         RequireUnique(detection.WingetNames, $"tool '{label}'.detection.winget_names", errors);
 
-        var signalCount = detection.Executables.Count +
+        var signalCount = tool.WingetIds.Count +
+                          detection.Executables.Count +
                           detection.CommonPaths.Count +
                           detection.RegistryPatterns.Count +
                           detection.VersionCommands.Count +
                           detection.EnvVars.Count +
                           detection.WingetNames.Count;
-        if (signalCount == 0)
+        if (signalCount == 0 && tool.InstallMethod is not ("link" or "web-app"))
         {
             errors.Add($"tool '{label}' must define at least one detection signal.");
         }

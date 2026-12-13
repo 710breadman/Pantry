@@ -221,7 +221,7 @@ public sealed class ScanService
     {
         var issues = new List<string>();
         issues.AddRange(results
-            .Where(x => x.Status is ToolStatus.Broken or ToolStatus.Installed_NotOnPath or ToolStatus.AuthNeeded or ToolStatus.RebootNeeded)
+            .Where(x => x.RequiresAttention)
             .Select(x => $"{x.DisplayName}: {x.Diagnostic}"));
 
         issues.AddRange(system.BrokenPathEntries.Take(10).Select(x => $"Broken {x.Scope} PATH entry: {x.Entry}"));

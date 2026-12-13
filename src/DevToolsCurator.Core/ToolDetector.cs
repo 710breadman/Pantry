@@ -21,6 +21,30 @@ public sealed class ToolDetector
 
     public async Task<ToolScanResult> ScanAsync(ToolDefinition tool, DetectionOptions options, CancellationToken cancellationToken = default)
     {
+        if (tool.InstallMethod is "link" or "web-app")
+        {
+            var isWebApp = tool.InstallMethod == "web-app";
+            var shortcutPath = isWebApp ? WebAppShortcut.GetPath(tool) : "";
+            var installed = File.Exists(shortcutPath);
+            return new ToolScanResult
+            {
+                ToolId = tool.ToolId,
+                DisplayName = tool.DisplayName,
+                Category = tool.Category,
+                Tool = tool,
+                Status = isWebApp
+                    ? installed ? ToolStatus.Installed_Current : ToolStatus.Missing_Optional
+                    : ToolStatus.Unknown,
+                IsOptional = isWebApp,
+                DetectedPath = installed ? shortcutPath : "",
+                DetectionSource = installed ? "Start menu" : "Website",
+                SuggestedAction = installed ? "Open" : isWebApp ? "Install shortcut" : "Open website",
+                Diagnostic = isWebApp
+                    ? "The shortcut opens the service in its own Microsoft Edge window."
+                    : "Use the linked website in your browser."
+            };
+        }
+
         var hits = new List<DetectionHit>();
         var pathHit = FindPathHit(tool);
         if (pathHit is not null)
@@ -89,7 +113,7 @@ public sealed class ToolDetector
             result.SuggestedAction = recommended ? "Install" : "Optional";
             result.Diagnostic = recommended
                 ? "Not detected through PATH, common paths, registry, environment variables, or winget list."
-                : "Optional for the selected goal and not detected.";
+                : tool.IsDesktopApp ? "App was not detected." : "Optional for the selected goal and not detected.";
             return result;
         }
 
@@ -124,7 +148,7 @@ public sealed class ToolDetector
             result.IsUpdateAvailable = !string.IsNullOrWhiteSpace(result.LatestVersion);
         }
 
-        if (!isOnPath && tool.Detection.Executables.Count > 0 && HasExecutableHit(hits))
+        if (!tool.IsDesktopApp && !isOnPath && tool.Detection.Executables.Count > 0 && HasExecutableHit(hits))
         {
             result.Status = ToolStatus.Installed_NotOnPath;
             result.SuggestedAction = "Fix PATH";
@@ -194,7 +218,7 @@ public sealed class ToolDetector
 
     private DetectionHit? FindRegistryHit(ToolDefinition tool)
     {
-        var entry = _registry.FindByPatterns(tool.Detection.RegistryPatterns);
+        var entry = _registry.FindByPatterns(tool.Detection.RegistryPatterns, exactDisplayName: tool.IsDesktopApp);
         if (entry is null)
         {
             return null;
@@ -228,6 +252,12 @@ public sealed class ToolDetector
 
     private async Task<(string Version, bool Failed, string Error)> TryReadVersionAsync(ToolDefinition tool, string detectedPath, CancellationToken cancellationToken)
     {
+        // wt.exe opens a graphical Help dialog on some builds. Use package metadata instead.
+        if (tool.ToolId.Equals("windows-terminal", StringComparison.OrdinalIgnoreCase))
+        {
+            return ("", false, "");
+        }
+
         foreach (var command in tool.Detection.VersionCommands)
         {
             var executable = ResolveExecutable(command.Executable, detectedPath);

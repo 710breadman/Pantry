@@ -13,8 +13,20 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = _viewModel;
+        UpdateThemeToggle();
         _viewModel.SetDialogService(new DialogService(this));
         Loaded += MainWindow_Loaded;
+    }
+
+    private void ThemeToggle_OnClick(object sender, RoutedEventArgs e)
+    {
+        ((App)Application.Current).ToggleTheme();
+        UpdateThemeToggle();
+    }
+
+    private void UpdateThemeToggle()
+    {
+        ThemeToggle.Content = ((App)Application.Current).IsLightTheme ? "Dark mode" : "Light mode";
     }
 
     private async void MainWindow_Loaded(object sender, RoutedEventArgs e)

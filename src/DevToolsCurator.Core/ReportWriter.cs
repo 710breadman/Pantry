@@ -65,7 +65,7 @@ public sealed class ReportWriter
         sb.AppendLine();
         sb.AppendLine("## Failed Or Needs Action");
         sb.AppendLine();
-        foreach (var tool in snapshot.Tools.Where(x => x.Status is ToolStatus.Missing_Recommended or ToolStatus.Broken or ToolStatus.Installed_NotOnPath or ToolStatus.AuthNeeded or ToolStatus.RebootNeeded))
+        foreach (var tool in snapshot.Tools.Where(x => x.RequiresAttention))
         {
             sb.AppendLine($"- {tool.DisplayName}: {tool.StatusText}. {tool.Diagnostic}");
         }

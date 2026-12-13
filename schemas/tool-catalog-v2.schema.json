@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/710breadman/Recipe-Card/blob/main/schemas/tool-catalog-v2.schema.json",
+  "$id": "urn:the-pantry:tool-catalog-v2",
   "title": "The Pantry Tool Catalog",
   "description": "Canonical The Pantry catalog schema for tool metadata, goals, installation, and detection.",
   "type": "object",
@@ -105,51 +105,7 @@
         "winget_names": {
           "$ref": "#/$defs/uniqueStrings"
         }
-      },
-      "anyOf": [
-        {
-          "properties": {
-            "executables": {
-              "minItems": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "common_paths": {
-              "minItems": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "registry_patterns": {
-              "minItems": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "version_commands": {
-              "minItems": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "env_vars": {
-              "minItems": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "winget_names": {
-              "minItems": 1
-            }
-          }
-        }
-      ]
+      }
     },
     "tool": {
       "type": "object",
@@ -180,6 +136,7 @@
         "category": {
           "$ref": "#/$defs/nonEmptyString"
         },
+        "is_desktop_app": { "type": "boolean" },
         "description": {
           "$ref": "#/$defs/nonEmptyString"
         },
@@ -200,6 +157,8 @@
           "enum": [
             "builtin",
             "manual",
+            "link",
+            "web-app",
             "npm-global",
             "pipx",
             "python-user",
@@ -235,6 +194,7 @@
         "winget_ids": {
           "$ref": "#/$defs/uniqueStrings"
         },
+        "winget_source": { "enum": ["winget", "msstore"] },
         "fallback_urls": {
           "type": "array",
           "uniqueItems": true,
@@ -249,6 +209,29 @@
         }
       },
       "allOf": [
+        {
+          "if": { "properties": { "install_method": { "enum": ["link", "web-app"] } } },
+          "then": {
+            "required": ["is_desktop_app"],
+            "properties": {
+              "is_desktop_app": { "const": true },
+              "fallback_urls": { "minItems": 1 },
+              "winget_ids": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "anyOf": [
+            { "properties": { "install_method": { "enum": ["link", "web-app"] } } },
+            { "properties": { "winget_ids": { "minItems": 1 } } },
+            { "properties": { "detection": { "properties": { "executables": { "minItems": 1 } } } } },
+            { "properties": { "detection": { "properties": { "common_paths": { "minItems": 1 } } } } },
+            { "properties": { "detection": { "properties": { "registry_patterns": { "minItems": 1 } } } } },
+            { "properties": { "detection": { "properties": { "version_commands": { "minItems": 1 } } } } },
+            { "properties": { "detection": { "properties": { "env_vars": { "minItems": 1 } } } } },
+            { "properties": { "detection": { "properties": { "winget_names": { "minItems": 1 } } } } }
+          ]
+        },
         {
           "if": {
             "properties": {

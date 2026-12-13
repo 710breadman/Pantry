@@ -8,17 +8,43 @@ C#/.NET, Node/TypeScript, Android, Linux/WSL, and code-quality tooling.
 
 The CLI is still available. The new GUI is a native .NET WPF dashboard backed
 by the shared .NET Core project. The PowerShell CLI currently retains a
-separate compatibility catalog; see `CATALOGS.md`.
+separate compatibility catalog; see [Catalogs](docs/CATALOGS.md).
 
 Project coordination:
 
-- [`PROJECT_STATUS.md`](PROJECT_STATUS.md): current verified state and issues
-- [`ROADMAP.md`](ROADMAP.md): ordered future improvements
+- [`PROJECT_STATUS.md`](docs/PROJECT_STATUS.md): current verified state and issues
+- [`ROADMAP.md`](docs/ROADMAP.md): ordered future improvements
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): change and verification rules
-- [`CATALOGS.md`](CATALOGS.md): native/legacy catalog contract
-- [`ARTIFACTS.md`](ARTIFACTS.md): generated output and release policy
+- [`CATALOGS.md`](docs/CATALOGS.md): native/legacy catalog contract
+- [`ARTIFACTS.md`](docs/ARTIFACTS.md): generated output and release policy
 
-## Quick Start
+## Open The Pantry
+
+Double-click [Open The Pantry.cmd](<Open The Pantry.cmd>) in the project folder.
+It opens the native dashboard from `release\ThePantry\ThePantry.exe`.
+If you have a source-only copy, build the release using the command below.
+
+## Run from a USB drive
+
+Extract **ThePantry-Portable-win-x64.zip** from the release build to a writable USB drive.
+Keep the entire **ThePantry-Portable** folder together and double-click **ThePantry.exe** inside it.
+No separate .NET installation is required. Pantry settings, reports, and cache stay in the folder.
+Save setup profiles there to move them alongside the app.
+
+The Pantry installs selected apps on the current Windows PC. Package installs still use WinGet or the publisher’s download.
+
+## Set up a new PC
+
+- **New PC Setup** groups apps by category. Expand a category, check the apps you want, then select **Review and install**. Surfshark is under **VPN and passwords**, and EmuDeck is under **Gaming**.
+- Use **Save Profile** in **New PC Setup** or **Tools** to review a snapshot of detected catalog software and export its app and tool IDs to portable JSON. **Load Profile** reviews what is installed, what can be installed, and what needs manual follow-up on the destination PC. Uncheck any apps or tools you want to leave out, then load the remaining selections for **Review and install**. Earlier app-only profiles still load.
+- **New PC Setup** also shows installed apps and their available actions. Search or expand categories such as AI assistants, File Sharing, Reading, Command Centers, RGB, and Streaming.
+- **Tools** covers development. Check tools to build an install batch or use **Developer setup wizard** from the dashboard to build a developer plan.
+- WinGet handles installs and updates for supported packages, including Microsoft Store packages such as Xbox and Netflix. Use **Download** for vendor installers such as Winhanced, EmuDeck, and AMD Software. Use **Install shortcut** for browser services such as YouTube, Pandora, or VIZIO WatchFree+. Their icons appear under **The Pantry Web Apps** in the Start menu and launch separate Edge windows. Streaming still requires internet access. Use **Open website** for links such as the ReadEra Android listing. Xbox Game Pass access and commercial app activation depend on your account or license.
+- Use the sidebar theme button to switch between light and dark. The app remembers your choice.
+
+The wider app selection draws on [Ninite's catalog](https://ninite.com/), [Windows fresh-install discussions](https://www.reddit.com/r/pcmasterrace/comments/1mtusrf/what_are_your_musthave_windows_apps_in_2025/), and [fresh setup reports](https://www.reddit.com/r/TechNook/comments/1rpd5aj/apps_i_install_first_on_every_fresh_windows_setup/).
+
+## Command-line and development setup
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -38,7 +64,7 @@ Build the double-clickable release EXE:
 .\build-release.ps1
 ```
 
-The release is written to `release\ThePantry\ThePantry.exe`. Normal users can double-click that EXE; no command prompt or Visual Studio is required.
+The build writes the regular executable to `release\ThePantry\ThePantry.exe` and a USB-ready ZIP to `release\ThePantry-Portable-win-x64.zip`.
 
 Build and run directly:
 
@@ -65,21 +91,9 @@ Build and run directly:
 
 Main dashboard:
 
-- Readiness score
-- Selected goal profile
-- Critical missing count
-- Updates available count
-- Broken/PATH/reboot issues count
-- Recommended next action
-
-Primary actions:
-
-- Start Wizard
-- Install Recommended
-- Update Installed
-- Repair Issues
-- Rescan
-- Export Summary
+- Choose apps for a new PC
+- Open the developer setup wizard
+- Rescan for installed apps, available updates, and issues
 
 The Tools view has grouped sections, search, filters, concise rows, and a details panel. Row actions are explicit: Install, Update, Repair, Fix PATH, Open, and Info only appear when valid for that tool. The main dashboard intentionally avoids raw logs and giant tables.
 

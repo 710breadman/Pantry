@@ -3,7 +3,7 @@ param(
     [switch]$SkipTests,
     [switch]$SkipSmokeTest,
     [ValidatePattern('^\d+\.\d+\.\d+([-.+][0-9A-Za-z.-]+)?$')]
-    [string]$Version = '0.2.0',
+    [string]$Version = '0.3.0',
     [string]$SigningCertificateThumbprint,
     [string]$TimestampServer = 'http://timestamp.digicert.com'
 )
@@ -35,7 +35,7 @@ function Resolve-DotNet {
 
 function Assert-UnderRepo {
     param([Parameter(Mandatory)] [string]$Path)
-    $resolvedRoot = [System.IO.Path]::GetFullPath($repoRoot)
+    $resolvedRoot = [System.IO.Path]::GetFullPath($repoRoot).TrimEnd([char]92, [char]47) + [System.IO.Path]::DirectorySeparatorChar
     $resolvedPath = [System.IO.Path]::GetFullPath($Path)
     if (-not $resolvedPath.StartsWith($resolvedRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
         throw "Refusing to operate outside repo: $resolvedPath"
@@ -188,5 +188,44 @@ if (-not $SkipSmokeTest) {
     }
 }
 
+$portableZip = Join-Path $releaseParent 'ThePantry-Portable-win-x64.zip'
+$portableStage = Join-Path $releaseParent ('.portable-stage-' + [Guid]::NewGuid().ToString('N'))
+$portableRoot = Join-Path $portableStage 'ThePantry-Portable'
+$stagedZip = Join-Path $portableStage 'portable.zip'
+Assert-UnderRepo -Path $portableStage
+try {
+    New-Item -ItemType Directory -Path $portableRoot -Force | Out-Null
+    foreach ($name in 'ThePantry.exe', 'tool_catalog.json', 'config.default.json', 'build-metadata.json', 'SHA256SUMS') {
+        Copy-Item -LiteralPath (Join-Path $releaseRoot $name) -Destination $portableRoot
+    }
+    New-Item -ItemType File -Path (Join-Path $portableRoot 'ThePantry.portable') | Out-Null
+    @"
+The Pantry Portable
+===================
+
+Version: $Version
+Build signed: $signed
+
+Extract the entire ThePantry-Portable folder to a writable USB drive.
+Double-click ThePantry.exe from that folder. Keep ThePantry.portable beside it.
+
+The Pantry stores config.json, theme.txt, reports, and cache in this folder.
+Use Save Profile to put a portable setup snapshot here as well.
+Keep private reports and profiles out of anything you share publicly.
+
+Applications installed through The Pantry still install on the current PC.
+Package downloads need WinGet or access to the publisher's website.
+"@ | Set-Content -LiteralPath (Join-Path $portableRoot 'README_RUN.txt') -Encoding UTF8
+
+    Compress-Archive -LiteralPath $portableRoot -DestinationPath $stagedZip
+    Move-Item -LiteralPath $stagedZip -Destination $portableZip -Force
+}
+finally {
+    if (Test-Path -LiteralPath $portableStage) {
+        Remove-Item -LiteralPath $portableStage -Recurse -Force
+    }
+}
+
 Write-Host ''
 Write-Host "Release ready: $exePath"
+Write-Host "USB archive ready: $portableZip"

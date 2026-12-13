@@ -30,6 +30,10 @@ public static class UiSelfCheckService
         "ExportSummaryCommand",
         "OpenReportFolderCommand",
         "InstallToolCommand",
+        "InstallSelectedCommand",
+        "SaveProfileCommand",
+        "LoadProfileCommand",
+        "OpenCatalogLinkCommand",
         "UpdateToolCommand",
         "RepairToolCommand",
         "FixPathCommand",
@@ -74,7 +78,7 @@ public static class UiSelfCheckService
         {
             if (!appXaml.Contains($"TargetType=\"{{x:Type {target}}}\"", StringComparison.Ordinal))
             {
-                report.UnreadableThemeControls.Add($"{target} has no explicit dark theme style.");
+                report.UnreadableThemeControls.Add($"{target} has no explicit theme style.");
             }
         }
 

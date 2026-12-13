@@ -1,6 +1,34 @@
 # The Pantry Project Status
 
-Last verified: 2026-06-29 (America/Denver)
+Last verified for packaging and launch: 2026-12-12 (America/Denver)
+
+The self-contained win-x64 release built with SDK 10.0.405. All 29 native
+regression tests and the packaged smoke, UI, and contract checks passed.
+The legacy CLI self-test and all 9 Pester tests passed.
+
+The desktop shortcut opened the updated dashboard. Interactive checks covered
+the shared New PC Setup and Tools layout, Gaming and VPN categories, EmuDeck's
+download action, search, light mode, and independent batch selection with
+review and cancel in both views. Theme persistence was verified previously.
+WinGet resolved the exact configured packages, including the two Store entries.
+The interactive install test stopped at confirmation.
+A later startup scan detected Windows Terminal using installed metadata without opening Help.
+
+The expanded catalog added 61 everyday entries and 8 developer tools. The
+release build, schema, and interactive checks passed. New PC Setup replaces
+the former Apps view. Interactive checks covered the new categories, YouTube
+website action, and search for added developer tools.
+
+The next release added 24 entries and a Live TV category, verified Hermes Agent in Microsoft Store, and tested Start menu shortcut generation and reinstall in a temporary folder.
+
+Portable setup profiles were verified by exporting an installed app, a batch-installable app, and a manual app. Loading identified those states and an unavailable catalog ID. The install review contained only the batch-installable app and was canceled.
+
+The installed snapshot workflow was verified in the packaged app. Its pre-save rundown and exported file included installed apps and developer tools such as PowerShell and Node.js. Loading the snapshot staged its developer tools in Tools. Virtual machines and Remote desktop were added and Parsec and VirtualBox were verified in the catalog.
+
+The packaged app also verified that unchecking an app and a developer tool excludes each from the loaded selection without rewriting the profile. Issues hid a missing developer tool. Regression coverage preserved sign-in and Windows restart notices.
+
+Version 0.3.0 produces a USB-ready ZIP. The extracted copy passed the smoke, UI,
+and contract checks and wrote its startup report alongside the executable.
 
 ## Purpose
 
@@ -67,7 +95,7 @@ on a fresh or cleaned machine.
   planning, winget access, operations, PATH repair, reports, runtime paths
 - `src\DevToolsCurator.Tests`: custom executable regression suite; no external
   test framework
-- `tool_catalog.json`: 51-tool native catalog; embedded into Core and copied
+- `tool_catalog.json`: 216-entry native catalog; embedded into Core and copied
   beside release EXE as an override
 
 Primary native flow:
@@ -107,10 +135,8 @@ than the legacy dashboard.
 
 Status: Mitigated; external policy setup open
 
-Local Git repository exists on `main` and tracks
-`https://github.com/710breadman/Recipe-Card.git`. Previous Pantry remote is
-retained locally as `pantry` for historical access. `.gitignore`,
-`.gitattributes`, `global.json`, `Directory.Build.props`, contribution
+GitHub source updates target [`710breadman/Pantry`](https://github.com/710breadman/Pantry) on `main`.
+`.gitignore`, `.gitattributes`, `global.json`, `Directory.Build.props`, contribution
 guidance, artifact policy, and GitHub Actions CI config exist. Generated output
 is ignored.
 
@@ -123,7 +149,7 @@ Remaining:
 
 Status: Mitigated; compatibility migration open
 
-`tool_catalog.json` contains 51 native-tool definitions. `tool-catalog.json`
+`tool_catalog.json` contains 216 native app and tool definitions. `tool-catalog.json`
 contains 102 legacy-tool definitions. Schemas and filenames differ. Native
 build/release code uses the underscore file; legacy CLI and legacy GUI use the
 hyphen file.
@@ -171,10 +197,7 @@ Remaining: move native tests to xUnit/NUnit/MSTest and `dotnet test`.
 
 Status: Mitigated
 
-`devtools_setup_report` contains snapshots from 2026-05-30 through 2026-05-31.
-Some files reference user `C:\Users\Media`, not the current environment. The
-latest summary reports 59% readiness, but this is historical machine state,
-not current project health.
+Local reports contain machine-specific snapshots. Keep them out of public source and release archives.
 
 Runtime reports are now ignored and classified as disposable machine output in
 `ARTIFACTS.md`. Existing snapshots remain locally for reference. Future work:
@@ -259,7 +282,7 @@ Use `build-release.ps1` only when intentionally replacing
 
 For each future iteration:
 
-1. Read this file and `README.md`.
+1. Read this file and [README.md](../README.md).
 2. Confirm whether source control has been added.
 3. Re-run checks relevant to changed areas.
 4. Update issue states using existing IDs; add new stable IDs when needed.
@@ -268,6 +291,13 @@ For each future iteration:
    verification.
 
 ## Iteration Log
+
+### 2026-12-12 — UI-01 Amber desktop refresh
+
+Planned. The [implementation plan](AMBER_UI_PLAN.md) includes nine Amber
+references and covers the current portable profile controls, Selected filter
+and install review. The first milestone is the native sidebar and Dashboard
+in both themes. This planning entry changes documentation only.
 
 ### 2026-06-29 — The Pantry rebrand
 
@@ -278,7 +308,7 @@ For each future iteration:
   and contract self-check pass.
 - Retained internal `DevToolsCurator.*` namespaces/project paths to keep rebrand
   low risk.
-- Moved primary remote to `710breadman/Recipe-Card`; retained Pantry as
+- Changed the primary remote and retained the previous remote as
   historical remote.
 
 ### 2026-06-29 — Catalog v2 professional contract

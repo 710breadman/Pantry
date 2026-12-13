@@ -6,6 +6,15 @@ Roadmap baseline: 2026-06-28
 improvements. Work top-down unless a production defect or security issue
 requires reprioritization.
 
+## Amber desktop UI
+
+- [ ] UI-01 — Implement the [Amber WPF refresh](AMBER_UI_PLAN.md) in light and
+  dark modes. Start with the sidebar and Dashboard, then update both catalogs,
+  remaining views and dialogs. Preserve existing operations and setup profiles.
+
+The [plan](AMBER_UI_PLAN.md) includes visual references, acceptance criteria and
+regression checks. Track progress in [project status](PROJECT_STATUS.md).
+
 ## Phase 0 — Baseline and reproducibility
 
 Status: In progress
@@ -21,7 +30,7 @@ Goal: every change has a reviewable diff and repeatable verification.
 - [x] Isolate PATH-repair regression test from real user PATH
 - [x] Create initial reviewed commit
 - [ ] Select and add project license
-- [x] Connect intended Git remote (`710breadman/Recipe-Card`)
+- [x] Connect the project Git remote
 - [ ] Configure branch protections
 - [x] Confirm CI passes on hosted `windows-latest`
 

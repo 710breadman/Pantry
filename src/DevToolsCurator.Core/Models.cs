@@ -56,6 +56,9 @@ public sealed class ToolDefinition
     [JsonPropertyName("category")]
     public string Category { get; set; } = "";
 
+    [JsonPropertyName("is_desktop_app")]
+    public bool IsDesktopApp { get; set; }
+
     [JsonPropertyName("description")]
     public string Description { get; set; } = "";
 
@@ -82,6 +85,9 @@ public sealed class ToolDefinition
 
     [JsonPropertyName("winget_ids")]
     public List<string> WingetIds { get; set; } = [];
+
+    [JsonPropertyName("winget_source")]
+    public string WingetSource { get; set; } = "winget";
 
     [JsonPropertyName("fallback_urls")]
     public List<string> FallbackUrls { get; set; } = [];
@@ -133,7 +139,7 @@ public sealed class ToolScanResult
     public string DisplayName { get; init; } = "";
     public string Category { get; init; } = "";
     public ToolStatus Status { get; set; } = ToolStatus.Unknown;
-    public string StatusText => Status switch
+    public string StatusText => Tool?.InstallMethod == "link" ? "Website" : Status switch
     {
         ToolStatus.Installed_Current => "Installed",
         ToolStatus.Installed_Outdated => "Installed, update available",
@@ -165,9 +171,16 @@ public sealed class ToolScanResult
     public bool CanInstall => Tool is not null && Status is ToolStatus.Missing_Recommended or ToolStatus.Missing_Optional;
     public bool CanUpdate => Tool is not null && Status == ToolStatus.Installed_Outdated;
     public bool CanRepair => Tool is not null && Status == ToolStatus.Broken;
+    public bool CanAutoInstall => CanInstall && !CanDownload;
+    public bool IsWebApp => Tool?.InstallMethod == "web-app";
+    public string InstallActionText => IsWebApp ? "Install shortcut" : "Install";
+    public bool CanOpenWebsite => Tool is { InstallMethod: "link", FallbackUrls.Count: > 0 };
+    public bool CanDownload => CanInstall && Tool is { IsDesktopApp: true, InstallMethod: "manual", FallbackUrls.Count: > 0 };
     public bool CanFixPath => Tool is not null && Status == ToolStatus.Installed_NotOnPath && !string.IsNullOrWhiteSpace(DetectedPath);
     public bool CanOpen => !string.IsNullOrWhiteSpace(DetectedPath) && (File.Exists(DetectedPath) || Directory.Exists(DetectedPath));
     public bool CanShowInfo => true;
+    [JsonIgnore]
+    public bool RequiresAttention => Status is ToolStatus.Broken or ToolStatus.Installed_NotOnPath or ToolStatus.AuthNeeded or ToolStatus.RebootNeeded;
 }
 
 public sealed class GoalProfile

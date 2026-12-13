@@ -75,7 +75,7 @@ public partial class App : Application
                 var report = DevKitContractSelfCheck.Run(runtimePaths, catalogResult.Catalog);
                 Directory.CreateDirectory(runtimePaths.ReportDirectory);
                 await File.WriteAllTextAsync(
-                    Path.Combine(runtimePaths.ReportDirectory, "recipe_card_contract_self_check.json"),
+                    Path.Combine(runtimePaths.ReportDirectory, "the_pantry_contract_self_check.json"),
                     System.Text.Json.JsonSerializer.Serialize(report, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
                 Shutdown(report.Passed ? 0 : 4);
             }
@@ -87,6 +87,8 @@ public partial class App : Application
             return;
         }
 
+        ThemePreferencePath = Path.Combine(Path.GetDirectoryName(runtimePaths.ConfigPath)!, "theme.txt");
+        ApplyTheme(ReadLightTheme());
         var window = new MainWindow();
         MainWindow = window;
         window.Show();

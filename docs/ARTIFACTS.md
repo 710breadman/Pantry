@@ -26,7 +26,7 @@ are point-in-time machine snapshots and may contain local usernames or paths.
 
 ## Release output
 
-`build-release.ps1` recreates `release\ThePantry`. Published deliverables should
+`build-release.ps1` recreates `release\ThePantry` and produces `release\ThePantry-Portable-win-x64.zip`. The ZIP contains a clean folder with a portable marker. Published deliverables should
 be attached to a versioned release, not committed to source. Each release must
 include:
 

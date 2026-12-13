@@ -104,7 +104,7 @@
         "executables": ["wt.exe"],
         "common_paths": ["%LOCALAPPDATA%\\Microsoft\\WindowsApps\\wt.exe"],
         "registry_patterns": ["Windows Terminal"],
-        "version_commands": [{ "executable": "wt.exe", "arguments": ["--version"] }],
+        "version_commands": [],
         "env_vars": [],
         "winget_names": ["Windows Terminal"]
       }
@@ -1209,6 +1209,4285 @@
         "common_paths": ["%USERPROFILE%\\.local\\bin\\semgrep.exe"],
         "registry_patterns": [],
         "version_commands": [{ "executable": "semgrep.exe", "arguments": ["--version"] }],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "chatgpt",
+      "display_name": "ChatGPT",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "OpenAI's desktop chat assistant.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["AI assistants"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["OpenAI.ChatGPT"],
+      "fallback_urls": ["https://chatgpt.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "claude",
+      "display_name": "Claude",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Anthropic's desktop chat assistant.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["AI assistants"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Anthropic.Claude"],
+      "fallback_urls": ["https://claude.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "chrome",
+      "display_name": "Google Chrome",
+      "category": "Browsers and internet",
+      "is_desktop_app": true,
+      "description": "Google's web browser.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Browsers and internet"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Google.Chrome"],
+      "fallback_urls": ["https://www.google.com/chrome/"],
+      "detection": {
+        "executables": [],
+        "common_paths": ["%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe","%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe","%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"],
+        "registry_patterns": ["Google Chrome"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "firefox",
+      "display_name": "Mozilla Firefox",
+      "category": "Browsers and internet",
+      "is_desktop_app": true,
+      "description": "Mozilla's web browser.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Browsers and internet"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Mozilla.Firefox"],
+      "fallback_urls": ["https://www.mozilla.org/firefox/new/"],
+      "detection": {
+        "executables": [],
+        "common_paths": ["%ProgramFiles%\\Mozilla Firefox\\firefox.exe","%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe"],
+        "registry_patterns": ["Mozilla Firefox (x64 en-US)","Mozilla Firefox (x86 en-US)"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "brave",
+      "display_name": "Brave",
+      "category": "Browsers and internet",
+      "is_desktop_app": true,
+      "description": "Web browser with built-in tracker blocking.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Browsers and internet"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Brave.Brave"],
+      "fallback_urls": ["https://brave.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Brave"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "vivaldi",
+      "display_name": "Vivaldi",
+      "category": "Browsers and internet",
+      "is_desktop_app": true,
+      "description": "Web browser with configurable tabs and workspaces.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Browsers and internet"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Vivaldi.Vivaldi"],
+      "fallback_urls": ["https://vivaldi.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Vivaldi"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "qbittorrent",
+      "display_name": "qBittorrent",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "Open-source BitTorrent client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["qBittorrent.qBittorrent"],
+      "fallback_urls": ["https://www.qbittorrent.org/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["qBittorrent"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "steam",
+      "display_name": "Steam",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Valve's PC games store and library.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Valve.Steam"],
+      "fallback_urls": ["https://store.steampowered.com/about/"],
+      "detection": {
+        "executables": [],
+        "common_paths": ["%ProgramFiles(x86)%\\Steam\\steam.exe","%ProgramFiles%\\Steam\\steam.exe"],
+        "registry_patterns": ["Steam"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "epic-games-launcher",
+      "display_name": "Epic Games Launcher",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Epic's PC games store and library.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["EpicGames.EpicGamesLauncher"],
+      "fallback_urls": ["https://store.epicgames.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Epic Games Launcher"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "gog-galaxy",
+      "display_name": "GOG Galaxy",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Desktop client for GOG games.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["GOG.Galaxy"],
+      "fallback_urls": ["https://www.gog.com/galaxy"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["GOG Galaxy"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "xbox-app",
+      "display_name": "Xbox app (PC Game Pass)",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Microsoft's PC gaming app with access to PC Game Pass.",
+      "why_it_matters": "Available through Microsoft Store for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["9MV0B5HZVK9Z"],
+      "winget_source": "msstore",
+      "fallback_urls": ["https://www.xbox.com/en-US/apps/xbox-app-on-pc"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "playnite",
+      "display_name": "Playnite",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Combines PC games from multiple libraries.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Playnite.Playnite"],
+      "fallback_urls": ["https://playnite.link/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Playnite"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "battlenet",
+      "display_name": "Battle.net",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Blizzard's games launcher.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Blizzard.BattleNet"],
+      "fallback_urls": ["https://download.battle.net/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Battle.net"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "ea-app",
+      "display_name": "EA app",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Electronic Arts' games launcher.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["ElectronicArts.EADesktop"],
+      "fallback_urls": ["https://www.ea.com/ea-app"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["EA app"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "ubisoft-connect",
+      "display_name": "Ubisoft Connect",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Ubisoft's games launcher.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Ubisoft.Connect"],
+      "fallback_urls": ["https://ubisoftconnect.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Ubisoft Connect"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "emudeck",
+      "display_name": "EmuDeck",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Installs and configures emulators and game-library integrations on Windows.",
+      "why_it_matters": "Sets up a retro gaming library and integrates it with Steam.",
+      "used_for": ["emulation setup", "Steam library integration"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.emudeck.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["EmuDeck"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": ["EmuDeck"]
+      }
+    },
+    {
+      "tool_id": "winhanced",
+      "display_name": "Winhanced",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Controller-friendly gaming interface for Windows PCs and handhelds.",
+      "why_it_matters": "Use the publisher's download when you need this app.",
+      "used_for": ["Gaming"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://winhanced.com/support/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Winhanced"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": ["Winhanced"]
+      }
+    },
+    {
+      "tool_id": "heroic-games-launcher",
+      "display_name": "Heroic Games Launcher",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Alternative launcher for Epic, GOG, and Amazon games.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["HeroicGamesLauncher.HeroicGamesLauncher"],
+      "fallback_urls": ["https://heroicgameslauncher.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Heroic Games Launcher"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "surfshark",
+      "display_name": "Surfshark",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Surfshark's Windows VPN client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Surfshark.Surfshark"],
+      "fallback_urls": ["https://surfshark.com/download/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Surfshark"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "nordvpn",
+      "display_name": "NordVPN",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "NordVPN's Windows VPN client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["NordSecurity.NordVPN"],
+      "fallback_urls": ["https://nordvpn.com/download/windows/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["NordVPN"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "proton-vpn",
+      "display_name": "Proton VPN",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Proton's Windows VPN client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Proton.ProtonVPN"],
+      "fallback_urls": ["https://protonvpn.com/download-windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Proton VPN"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "mullvad",
+      "display_name": "Mullvad VPN",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Mullvad's Windows VPN client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["MullvadVPN.MullvadVPN"],
+      "fallback_urls": ["https://mullvad.net/en/download/vpn/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Mullvad VPN"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "bitwarden",
+      "display_name": "Bitwarden",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Password manager with a synced vault.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Bitwarden.Bitwarden"],
+      "fallback_urls": ["https://bitwarden.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Bitwarden"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "keepassxc",
+      "display_name": "KeePassXC",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Password manager for local encrypted vaults.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["KeePassXCTeam.KeePassXC"],
+      "fallback_urls": ["https://keepassxc.org/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["KeePassXC"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "1password",
+      "display_name": "1Password",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Password manager for 1Password accounts.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["AgileBits.1Password"],
+      "fallback_urls": ["https://1password.com/downloads/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["1Password"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "notepad-plus-plus",
+      "display_name": "Notepad++",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Lightweight editor for text, logs, and source files.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Notepad++.Notepad++"],
+      "fallback_urls": ["https://notepad-plus-plus.org/downloads/"],
+      "detection": {
+        "executables": [],
+        "common_paths": ["%ProgramFiles%\\Notepad++\\notepad++.exe","%ProgramFiles(x86)%\\Notepad++\\notepad++.exe"],
+        "registry_patterns": ["Notepad++ (64-bit x64)","Notepad++ (32-bit x86)","Notepad++ (64-bit arm64)"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "powertoys",
+      "display_name": "PowerToys",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Windows utilities for layouts, bulk renaming, and more.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Microsoft.PowerToys"],
+      "fallback_urls": ["https://learn.microsoft.com/windows/powertoys/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["PowerToys"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "everything",
+      "display_name": "Everything",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Fast local file and folder search.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["voidtools.Everything"],
+      "fallback_urls": ["https://www.voidtools.com/downloads/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Everything"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "sharex",
+      "display_name": "ShareX",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Screenshot and screen capture utility.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["ShareX.ShareX"],
+      "fallback_urls": ["https://getsharex.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["ShareX"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "winaero-tweaker",
+      "display_name": "Winaero Tweaker",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Desktop and Explorer customization utility.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["winaero.tweaker"],
+      "fallback_urls": ["https://winaero.com/winaero-tweaker/#download"],
+      "detection": {
+        "executables": [],
+        "common_paths": ["%ProgramFiles%\\Winaero Tweaker\\WinaeroTweaker.exe","%ProgramFiles(x86)%\\Winaero Tweaker\\WinaeroTweaker.exe"],
+        "registry_patterns": ["Winaero Tweaker"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "rufus",
+      "display_name": "Rufus",
+      "category": "USB and recovery",
+      "is_desktop_app": true,
+      "description": "Creates bootable USB drives from disk images.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["USB and recovery"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Rufus.Rufus"],
+      "fallback_urls": ["https://rufus.ie/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "balenaetcher",
+      "display_name": "balenaEtcher",
+      "category": "USB and recovery",
+      "is_desktop_app": true,
+      "description": "Writes disk images to USB drives and SD cards.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["USB and recovery"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Balena.Etcher"],
+      "fallback_urls": ["https://etcher.balena.io/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["balenaEtcher"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "ventoy",
+      "display_name": "Ventoy",
+      "category": "USB and recovery",
+      "is_desktop_app": true,
+      "description": "Boots multiple disk images from one USB drive.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["USB and recovery"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Ventoy.Ventoy"],
+      "fallback_urls": ["https://www.ventoy.net/en/download.html"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "discord",
+      "display_name": "Discord",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Voice, video, and community chat.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Discord.Discord"],
+      "fallback_urls": ["https://discord.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Discord"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "signal",
+      "display_name": "Signal",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Desktop client for Signal messaging.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["OpenWhisperSystems.Signal"],
+      "fallback_urls": ["https://signal.org/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Signal"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "telegram",
+      "display_name": "Telegram Desktop",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Desktop client for Telegram messaging.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Telegram.TelegramDesktop"],
+      "fallback_urls": ["https://desktop.telegram.org/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Telegram Desktop"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "whatsapp",
+      "display_name": "WhatsApp",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Desktop client for WhatsApp messaging.",
+      "why_it_matters": "Available through Microsoft Store for a new PC.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["9NKSQGP7F2NH"],
+      "winget_source": "msstore",
+      "fallback_urls": ["https://www.whatsapp.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "zoom",
+      "display_name": "Zoom Workplace",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Video meetings and calling.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Zoom.Zoom"],
+      "fallback_urls": ["https://zoom.us/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Zoom Workplace","Zoom"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "vlc",
+      "display_name": "VLC media player",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Plays a wide range of audio and video formats.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["VideoLAN.VLC"],
+      "fallback_urls": ["https://www.videolan.org/vlc/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["VLC media player"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "spotify",
+      "display_name": "Spotify",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Music and podcast streaming client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Spotify.Spotify"],
+      "fallback_urls": ["https://www.spotify.com/download/windows/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Spotify"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "obs-studio",
+      "display_name": "OBS Studio",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Screen recording and live streaming.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["OBSProject.OBSStudio"],
+      "fallback_urls": ["https://obsproject.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["OBS Studio"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "handbrake",
+      "display_name": "HandBrake",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Converts video files between formats.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["HandBrake.HandBrake"],
+      "fallback_urls": ["https://handbrake.fr/downloads.php"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["HandBrake"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "paint-net",
+      "display_name": "Paint.NET",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Image editor for Windows.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["dotPDN.PaintDotNet"],
+      "fallback_urls": ["https://www.getpaint.net/download.html"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Paint.NET"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "libreoffice",
+      "display_name": "LibreOffice",
+      "category": "Office and PDF",
+      "is_desktop_app": true,
+      "description": "Office suite for documents, spreadsheets, and slides.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Office and PDF"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["TheDocumentFoundation.LibreOffice"],
+      "fallback_urls": ["https://www.libreoffice.org/download/download-libreoffice/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["LibreOffice"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "sumatrapdf",
+      "display_name": "SumatraPDF",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Lightweight PDF and ebook reader.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["SumatraPDF.SumatraPDF"],
+      "fallback_urls": ["https://www.sumatrapdfreader.org/download-free-pdf-viewer"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["SumatraPDF"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "microsoft-365",
+      "display_name": "Microsoft 365 Apps for enterprise",
+      "category": "Office and PDF",
+      "is_desktop_app": true,
+      "description": "Microsoft's enterprise desktop office suite. Requires a compatible license.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Office and PDF"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Microsoft.Office"],
+      "fallback_urls": ["https://www.microsoft365.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Microsoft 365 Apps for enterprise - en-us"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "thunderbird",
+      "display_name": "Thunderbird",
+      "category": "Office and PDF",
+      "is_desktop_app": true,
+      "description": "Desktop email and calendar client.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Office and PDF"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Mozilla.Thunderbird"],
+      "fallback_urls": ["https://www.thunderbird.net/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Thunderbird"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "onedrive",
+      "display_name": "Microsoft OneDrive",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Syncs files with Microsoft OneDrive.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Microsoft.OneDrive"],
+      "fallback_urls": ["https://www.microsoft.com/microsoft-365/onedrive/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Microsoft OneDrive"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "google-drive",
+      "display_name": "Google Drive for desktop",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Syncs and streams files from Google Drive.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Google.GoogleDrive"],
+      "fallback_urls": ["https://www.google.com/drive/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Google Drive for desktop"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "dropbox",
+      "display_name": "Dropbox",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Syncs files with Dropbox.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Dropbox.Dropbox"],
+      "fallback_urls": ["https://www.dropbox.com/install"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Dropbox"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "kopia",
+      "display_name": "KopiaUI",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Creates encrypted file snapshots on local, network, or cloud storage.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Kopia.KopiaUI"],
+      "fallback_urls": ["https://kopia.io/docs/installation/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["KopiaUI"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "duplicati",
+      "display_name": "Duplicati",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Creates encrypted backups to local or cloud storage.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Duplicati.Duplicati"],
+      "fallback_urls": ["https://duplicati.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Duplicati"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "hwinfo",
+      "display_name": "HWiNFO",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Shows hardware specifications and sensor readings.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["REALiX.HWiNFO"],
+      "fallback_urls": ["https://www.hwinfo.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["HWiNFO® 64","HWiNFO® 32"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "crystaldiskinfo",
+      "display_name": "CrystalDiskInfo",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Monitors drive health and temperature.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["CrystalDewWorld.CrystalDiskInfo"],
+      "fallback_urls": ["https://crystalmark.info/en/software/crystaldiskinfo/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "fan-control",
+      "display_name": "Fan Control",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Controls supported PC fans and fan curves.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Rem0o.FanControl"],
+      "fallback_urls": ["https://getfancontrol.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Fan Control"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "windirstat",
+      "display_name": "WinDirStat",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Visualizes disk usage by folder and file type.",
+      "why_it_matters": "Available through Windows Package Manager for a new PC.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["WinDirStat.WinDirStat"],
+      "fallback_urls": ["https://windirstat.net/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["WinDirStat"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "ollama",
+      "display_name": "Ollama",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Runs local language models on Windows.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["AI assistants"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Ollama.Ollama"],
+      "fallback_urls": ["https://ollama.com/download/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Ollama"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "lm-studio",
+      "display_name": "LM Studio",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Downloads and runs local models from a desktop interface.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["AI assistants"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["ElementLabs.LMStudio"],
+      "fallback_urls": ["https://lmstudio.ai/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["LM Studio"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "jan",
+      "display_name": "Jan",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Desktop chat interface for local and remote models.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["AI assistants"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Jan.Jan"],
+      "fallback_urls": ["https://jan.ai/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Jan"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "anythingllm",
+      "display_name": "AnythingLLM Desktop",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Desktop AI workspace for models and document collections.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["AI assistants"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://anythingllm.com/desktop"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["AnythingLLM","AnythingLLM Desktop"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "edge",
+      "display_name": "Microsoft Edge",
+      "category": "Browsers and internet",
+      "is_desktop_app": true,
+      "description": "Microsoft's Windows browser.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Browsers and internet"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Microsoft.Edge"],
+      "fallback_urls": ["https://www.microsoft.com/edge/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Microsoft Edge"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "opera",
+      "display_name": "Opera",
+      "category": "Browsers and internet",
+      "is_desktop_app": true,
+      "description": "Browser with a built-in sidebar and workspaces.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Browsers and internet"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Opera.Opera"],
+      "fallback_urls": ["https://www.opera.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Opera"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "picotorrent",
+      "display_name": "PicoTorrent",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "Lightweight BitTorrent client. The latest published release is from 2021.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["PicoTorrent.PicoTorrent"],
+      "fallback_urls": ["https://github.com/picotorrent/picotorrent/releases"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["PicoTorrent"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "transmission",
+      "display_name": "Transmission",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "Cross-platform BitTorrent client.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Transmission.Transmission"],
+      "fallback_urls": ["https://transmissionbt.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Transmission"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "deluge",
+      "display_name": "Deluge",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "BitTorrent client with plugin support.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["DelugeTeam.Deluge"],
+      "fallback_urls": ["https://deluge-torrent.org/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Deluge"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "localsend",
+      "display_name": "LocalSend",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "Shares files between devices on the local network.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["LocalSend.LocalSend"],
+      "fallback_urls": ["https://localsend.org/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["LocalSend"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "winscp",
+      "display_name": "WinSCP",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "Transfers files over SFTP, SCP, WebDAV, and FTP.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["WinSCP.WinSCP"],
+      "fallback_urls": ["https://winscp.net/eng/download.php"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["WinSCP"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "cdisplayex",
+      "display_name": "CDisplayEx",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Windows reader for comic archives and PDFs.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["ProgdigySoftwareS.A.R.L.CDisplayEx"],
+      "fallback_urls": ["https://www.cdisplayex.com/desktop/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["CDisplayEx"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "yacreader",
+      "display_name": "YACReader and YACReaderLibrary",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Reads comics and organizes local collections.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["YACReader.YACReader"],
+      "fallback_urls": ["https://www.yacreader.com/downloads"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["YACReader","YACReaderLibrary"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "calibre",
+      "display_name": "calibre",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Manages ebook libraries and converts formats.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["calibre.calibre"],
+      "fallback_urls": ["https://calibre-ebook.com/download_windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["calibre"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "thorium-reader",
+      "display_name": "Thorium Reader",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Reads EPUB and accessible publication formats.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["EDRLab.Thorium"],
+      "fallback_urls": ["https://www.edrlab.org/software/thorium-reader/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Thorium Reader"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "kindle",
+      "display_name": "Kindle for PC",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Reads books from an Amazon Kindle library.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Amazon.Kindle"],
+      "fallback_urls": ["https://www.amazon.com/kindle-dbs/fd/kcp"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Kindle for PC"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "koodo-reader",
+      "display_name": "Koodo Reader",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Desktop reader for ebooks and documents.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["AppByTroye.KoodoReader"],
+      "fallback_urls": ["https://koodoreader.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Koodo Reader"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "itch",
+      "display_name": "itch",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Installs and updates games from itch.io.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["ItchIo.Itch"],
+      "fallback_urls": ["https://itch.io/app"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["itch"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "rockstar-games-launcher",
+      "display_name": "Rockstar Games Launcher",
+      "category": "Gaming",
+      "is_desktop_app": true,
+      "description": "Installs and manages Rockstar PC games.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Gaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["RockstarGames.Launcher"],
+      "fallback_urls": ["https://socialclub.rockstargames.com/rockstar-games-launcher"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Rockstar Games Launcher"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "wireguard",
+      "display_name": "WireGuard",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Client for WireGuard VPN tunnels.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["WireGuard.WireGuard"],
+      "fallback_urls": ["https://www.wireguard.com/install/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["WireGuard"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "tailscale",
+      "display_name": "Tailscale",
+      "category": "VPN and passwords",
+      "is_desktop_app": true,
+      "description": "Connects your devices to a private network.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["VPN and passwords"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Tailscale.Tailscale"],
+      "fallback_urls": ["https://tailscale.com/download/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Tailscale"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "wiztree",
+      "display_name": "WizTree",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Shows which files and folders use disk space.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["AntibodySoftware.WizTree"],
+      "fallback_urls": ["https://diskanalyzer.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["WizTree"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "flow-launcher",
+      "display_name": "Flow Launcher",
+      "category": "Utilities",
+      "is_desktop_app": true,
+      "description": "Keyboard launcher for apps, files, and commands.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Utilities"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Flow-Launcher.Flow-Launcher"],
+      "fallback_urls": ["https://www.flowlauncher.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Flow Launcher"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "raspberry-pi-imager",
+      "display_name": "Raspberry Pi Imager",
+      "category": "USB and recovery",
+      "is_desktop_app": true,
+      "description": "Writes Raspberry Pi operating systems to removable media.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["USB and recovery"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["RaspberryPiFoundation.RaspberryPiImager"],
+      "fallback_urls": ["https://www.raspberrypi.com/software/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Raspberry Pi Imager"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "fedora-media-writer",
+      "display_name": "Fedora Media Writer",
+      "category": "USB and recovery",
+      "is_desktop_app": true,
+      "description": "Creates Fedora installation media.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["USB and recovery"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Fedora.FedoraMediaWriter"],
+      "fallback_urls": ["https://fedoraproject.org/workstation/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Fedora Media Writer"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "slack",
+      "display_name": "Slack",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Team messaging and calls.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["SlackTechnologies.Slack"],
+      "fallback_urls": ["https://slack.com/downloads/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Slack"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "teams",
+      "display_name": "Microsoft Teams",
+      "category": "Messaging and calls",
+      "is_desktop_app": true,
+      "description": "Microsoft chat, meetings, and collaboration.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Messaging and calls"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Microsoft.Teams"],
+      "fallback_urls": ["https://www.microsoft.com/microsoft-teams/download-app"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Microsoft Teams"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "audacity",
+      "display_name": "Audacity",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Records and edits audio.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Audacity.Audacity"],
+      "fallback_urls": ["https://www.audacityteam.org/download/windows/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Audacity"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "musicbee",
+      "display_name": "MusicBee",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Manages and plays local music libraries.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["9P4CLT2RJ1RS"],
+      "winget_source": "msstore",
+      "fallback_urls": ["https://getmusicbee.com/downloads/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "mpv-net",
+      "display_name": "mpv.net",
+      "category": "Media",
+      "is_desktop_app": true,
+      "description": "Windows desktop player based on mpv.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Media"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["mpv.net"],
+      "fallback_urls": ["https://github.com/mpvnet-player/mpv.net"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["mpv.net"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "onlyoffice",
+      "display_name": "ONLYOFFICE Desktop Editors",
+      "category": "Office and PDF",
+      "is_desktop_app": true,
+      "description": "Desktop editing for office documents and spreadsheets.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Office and PDF"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["ONLYOFFICE.DesktopEditors"],
+      "fallback_urls": ["https://www.onlyoffice.com/desktop.aspx"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["ONLYOFFICE Desktop Editors"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "pdf24",
+      "display_name": "PDF24 Creator",
+      "category": "Office and PDF",
+      "is_desktop_app": true,
+      "description": "Desktop PDF creation, merging, and conversion.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Office and PDF"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["geeksoftwareGmbH.PDF24Creator"],
+      "fallback_urls": ["https://www.pdf24.org/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["PDF24 Creator"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "obsidian",
+      "display_name": "Obsidian",
+      "category": "Office and PDF",
+      "is_desktop_app": true,
+      "description": "Notes and knowledge base stored as local Markdown files.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Office and PDF"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Obsidian.Obsidian"],
+      "fallback_urls": ["https://obsidian.md/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Obsidian"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "proton-drive",
+      "display_name": "Proton Drive",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Syncs files with Proton Drive.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Proton.ProtonDrive"],
+      "fallback_urls": ["https://proton.me/drive/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Proton Drive"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "mega",
+      "display_name": "MEGA Desktop App",
+      "category": "Cloud and backup",
+      "is_desktop_app": true,
+      "description": "Syncs files with MEGA cloud storage.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Cloud and backup"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Mega.MEGASync"],
+      "fallback_urls": ["https://mega.io/desktop"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["MEGA Desktop App"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "cpu-z",
+      "display_name": "CPU-Z",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Displays hardware and memory information.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["CPUID.CPU-Z"],
+      "fallback_urls": ["https://www.cpuid.com/softwares/cpu-z.html"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["CPU-Z"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "gpu-z",
+      "display_name": "GPU-Z",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Displays GPU details and sensor readings.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["TechPowerUp.GPU-Z"],
+      "fallback_urls": ["https://www.techpowerup.com/gpuz/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["GPU-Z"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "occt",
+      "display_name": "OCCT",
+      "category": "Hardware and diagnostics",
+      "is_desktop_app": true,
+      "description": "Runs stability tests and monitors system sensors.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Hardware and diagnostics"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["OCBase.OCCT.Personal"],
+      "fallback_urls": ["https://www.ocbase.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["OCCT"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "nvidia-app",
+      "display_name": "NVIDIA App",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Manages drivers and settings for supported NVIDIA GPUs.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["Command centers"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.nvidia.com/en-us/software/nvidia-app/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["NVIDIA App"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "amd-adrenalin",
+      "display_name": "AMD Software Adrenalin Edition",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Driver and tuning suite for supported AMD Radeon hardware.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["Command centers"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.amd.com/en/support/download/drivers.html"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["AMD Software","AMD Software: Adrenalin Edition"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "msi-center",
+      "display_name": "MSI Center",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "System tools for supported MSI hardware.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": ["Command centers"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["9NVMNJCR03XV"],
+      "winget_source": "msstore",
+      "fallback_urls": ["https://www.msi.com/Landing/MSI-Center"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "razer-synapse",
+      "display_name": "Razer Synapse",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Configures supported Razer devices.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Command centers"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["RazerInc.RazerInstaller.Synapse4"],
+      "fallback_urls": ["https://www.razer.com/synapse-4"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Razer Synapse","Razer Synapse 4"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "logitech-g-hub",
+      "display_name": "Logitech G HUB",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Configures supported Logitech G gear.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Command centers"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Logitech.GHUB"],
+      "fallback_urls": ["https://www.logitechg.com/innovation/g-hub.html"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Logitech G HUB"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "steelseries-gg",
+      "display_name": "SteelSeries GG",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Configures supported SteelSeries devices and audio.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Command centers"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["SteelSeries.GG"],
+      "fallback_urls": ["https://steelseries.com/gg"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["SteelSeries GG"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "asus-armoury-crate",
+      "display_name": "ASUS Armoury Crate",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Configures supported ASUS and ROG hardware.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["Command centers"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.asus.com/supportonly/armoury%20crate/helpdesk_download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["ARMOURY CRATE","Armoury Crate Service"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "gigabyte-control-center",
+      "display_name": "GIGABYTE Control Center",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Control and update suite for supported GIGABYTE devices.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["Command centers"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.gigabyte.com/Consumer/Software/GIGABYTE-Control-Center/global/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["GIGABYTE Control Center"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "intel-graphics-software",
+      "display_name": "Intel Graphics Software",
+      "category": "Command centers",
+      "is_desktop_app": true,
+      "description": "Manages supported Intel graphics settings.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["Command centers"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.intel.com/content/www/us/en/products/docs/discrete-gpus/arc/software/overview.html"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Intel Graphics Software"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "openrgb",
+      "display_name": "OpenRGB",
+      "category": "RGB",
+      "is_desktop_app": true,
+      "description": "Controls lighting on supported hardware from multiple vendors.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["RGB"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["OpenRGB.OpenRGB"],
+      "fallback_urls": ["https://openrgb.org/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["OpenRGB"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "signalrgb",
+      "display_name": "SignalRGB",
+      "category": "RGB",
+      "is_desktop_app": true,
+      "description": "Syncs lighting effects across supported devices.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["RGB"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["WhirlwindFX.SignalRgb"],
+      "fallback_urls": ["https://signalrgb.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["SignalRGB"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "corsair-icue",
+      "display_name": "Corsair iCUE",
+      "category": "RGB",
+      "is_desktop_app": true,
+      "description": "Controls lighting and device profiles on supported Corsair hardware.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["RGB"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Corsair.iCUE.5"],
+      "fallback_urls": ["https://www.corsair.com/us/en/s/downloads"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Corsair iCUE5 Software","CORSAIR iCUE 5 Software"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "razer-chroma",
+      "display_name": "Razer Chroma RGB",
+      "category": "RGB",
+      "is_desktop_app": true,
+      "description": "Coordinates lighting on compatible Chroma devices.",
+      "why_it_matters": "Use the publisher’s installer for this app.",
+      "used_for": ["RGB"],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.razer.com/chroma"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Razer Chroma","Razer Chroma RGB","Razer Chroma App"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "netflix",
+      "display_name": "Netflix",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Watches Netflix on Windows.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": ["Streaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["9WZDNCRFJ3TJ"],
+      "winget_source": "msstore",
+      "fallback_urls": ["https://www.netflix.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "youtube",
+      "display_name": "YouTube",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Opens YouTube in your browser.",
+      "why_it_matters": "Provides direct access to the official site.",
+      "used_for": ["Streaming"],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.youtube.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "twitch",
+      "display_name": "Twitch",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Opens Twitch in your browser.",
+      "why_it_matters": "Provides direct access to the official site.",
+      "used_for": ["Streaming"],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.twitch.tv/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "prime-video",
+      "display_name": "Prime Video",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Amazon's Windows app for streaming Prime Video.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": ["Streaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["9P6RC76MSMMJ"],
+      "winget_source": "msstore",
+      "fallback_urls": ["https://www.primevideo.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "disney-plus",
+      "display_name": "Disney+",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Opens Disney+ in your browser.",
+      "why_it_matters": "Provides direct access to the official site.",
+      "used_for": ["Streaming"],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://www.disneyplus.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "plex",
+      "display_name": "Plex for Windows",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Plays movies and shows from a Plex library.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Streaming"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Plex.Plex"],
+      "fallback_urls": ["https://www.plex.tv/media-server-downloads/?cat=plex+desktop"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Plex for Windows"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "openclaw",
+      "display_name": "OpenClaw Companion",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Windows companion for setting up or connecting to an OpenClaw Gateway.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["AI assistants"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["OpenClaw.OpenClawCompanion"],
+      "fallback_urls": ["https://docs.openclaw.ai/platforms/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["OpenClaw Companion"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "readera",
+      "display_name": "ReadEra (Android)",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Google Play listing for the Android ebook reader.",
+      "why_it_matters": "Provides direct access to the official site.",
+      "used_for": ["Reading"],
+      "install_method": "link",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": [],
+      "fallback_urls": ["https://play.google.com/store/apps/details?id=org.readera"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "readest",
+      "display_name": "Readest",
+      "category": "Reading",
+      "is_desktop_app": true,
+      "description": "Reads ebooks and syncs reading progress across supported devices.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Reading"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["chrox.Readest"],
+      "fallback_urls": ["https://readest.com/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Readest"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "syncthing",
+      "display_name": "Syncthing",
+      "category": "File sharing",
+      "is_desktop_app": true,
+      "description": "Synchronizes folders directly between your devices.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["File sharing"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["personal_apps"],
+      "winget_ids": ["Syncthing.Syncthing"],
+      "fallback_urls": ["https://syncthing.net/downloads/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Syncthing"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "cursor",
+      "display_name": "Cursor",
+      "category": "Editors and IDEs",
+      "description": "Code editor with integrated AI assistance.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Editors and IDEs"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["Anysphere.Cursor"],
+      "fallback_urls": ["https://cursor.com/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Cursor"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "jetbrains-toolbox",
+      "display_name": "JetBrains Toolbox",
+      "category": "Editors and IDEs",
+      "description": "Installs and manages JetBrains IDEs.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Editors and IDEs"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["JetBrains.Toolbox"],
+      "fallback_urls": ["https://www.jetbrains.com/toolbox-app/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["JetBrains Toolbox"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "neovim",
+      "display_name": "Neovim",
+      "category": "Editors and IDEs",
+      "description": "Extensible terminal text editor.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Editors and IDEs"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["Neovim.Neovim"],
+      "fallback_urls": ["https://neovim.io/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Neovim"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "github-desktop",
+      "display_name": "GitHub Desktop",
+      "category": "GitHub Workflow",
+      "description": "Desktop interface for Git and GitHub repositories.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["GitHub Workflow"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["GitHub.GitHubDesktop"],
+      "fallback_urls": ["https://desktop.github.com/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["GitHub Desktop"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "insomnia",
+      "display_name": "Insomnia",
+      "category": "API and networking",
+      "description": "Develops and tests HTTP and GraphQL APIs.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["API and networking"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["Insomnia.Insomnia"],
+      "fallback_urls": ["https://insomnia.rest/download"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Insomnia"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "postman",
+      "display_name": "Postman",
+      "category": "API and networking",
+      "description": "Builds and tests API requests and collections.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["API and networking"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["Postman.Postman"],
+      "fallback_urls": ["https://www.postman.com/downloads/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Postman"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "podman-desktop",
+      "display_name": "Podman Desktop",
+      "category": "Linux / Cross-platform",
+      "description": "Manages containers and local development environments.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Linux / Cross-platform"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["RedHat.Podman-Desktop"],
+      "fallback_urls": ["https://podman-desktop.io/downloads/windows"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["Podman Desktop"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "dbeaver",
+      "display_name": "DBeaver Community",
+      "category": "Database tools",
+      "description": "Desktop client for SQL databases.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": ["Database tools"],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": ["windows_desktop_apps"],
+      "winget_ids": ["DBeaver.DBeaver.Community"],
+      "fallback_urls": ["https://dbeaver.io/download/"],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": ["DBeaver Community"],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "hermes-agent",
+      "display_name": "Hermes Agent",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Nous Research's desktop AI agent and setup interface.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "9PMXK8CZC7KR"
+      ],
+      "winget_source": "msstore",
+      "fallback_urls": [
+        "https://hermes-agent.nousresearch.com/docs/getting-started/installation"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "microsoft-copilot",
+      "display_name": "Microsoft Copilot",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Microsoft's desktop AI assistant.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "9NHT9RB2F4HD"
+      ],
+      "winget_source": "msstore",
+      "fallback_urls": [
+        "https://copilot.microsoft.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "cherry-studio",
+      "display_name": "Cherry Studio",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Desktop workspace for local and hosted AI models.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "kangfenmao.CherryStudio"
+      ],
+      "fallback_urls": [
+        "https://www.cherry-ai.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "Cherry Studio"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "gemini",
+      "display_name": "Google Gemini",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Google's AI assistant.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://gemini.google.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "perplexity",
+      "display_name": "Perplexity",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "AI search with source links.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.perplexity.ai/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "notebooklm",
+      "display_name": "NotebookLM",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Google's research assistant for your sources.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://notebooklm.google.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "le-chat",
+      "display_name": "Le Chat",
+      "category": "AI assistants",
+      "is_desktop_app": true,
+      "description": "Mistral AI's web assistant.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "AI assistants"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://chat.mistral.ai/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "pandora",
+      "display_name": "Pandora",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Music streaming and personalized radio.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.pandora.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "youtube-music",
+      "display_name": "YouTube Music",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Music and playlists from YouTube Music.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://music.youtube.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "apple-music",
+      "display_name": "Apple Music",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Apple's music streaming service and library.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "9PFHDD62MXS1"
+      ],
+      "winget_source": "msstore",
+      "fallback_urls": [
+        "https://music.apple.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "tidal",
+      "display_name": "TIDAL",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Music streaming and playlists.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "TIDALMusicAS.TIDAL"
+      ],
+      "fallback_urls": [
+        "https://tidal.com/download"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "TIDAL"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "deezer",
+      "display_name": "Deezer",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Music streaming and recommendations.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "Deezer.Deezer"
+      ],
+      "fallback_urls": [
+        "https://www.deezer.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "Deezer"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "soundcloud",
+      "display_name": "SoundCloud",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Music and audio from independent creators and artists.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://soundcloud.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "apple-tv",
+      "display_name": "Apple TV",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Apple's Windows app for movies and shows.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "9NM4T8B9JQZ1"
+      ],
+      "winget_source": "msstore",
+      "fallback_urls": [
+        "https://tv.apple.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "hbo-max",
+      "display_name": "HBO Max",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Movies, series, and documentaries from HBO Max.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.hbomax.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "peacock",
+      "display_name": "Peacock",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "NBCUniversal shows, movies, and sports.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.peacocktv.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "paramount-plus",
+      "display_name": "Paramount+",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "Shows, movies, and live programming from Paramount.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.paramountplus.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "hulu",
+      "display_name": "Hulu",
+      "category": "Streaming",
+      "is_desktop_app": true,
+      "description": "U.S. on-demand streaming with optional live TV.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Streaming"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.hulu.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "vizio-watchfree-plus",
+      "display_name": "VIZIO WatchFree+",
+      "category": "Live TV",
+      "is_desktop_app": true,
+      "description": "Free live channels and on-demand programming in the United States.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Live TV"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.watchfreeplus.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "pluto-tv",
+      "display_name": "Pluto TV",
+      "category": "Live TV",
+      "is_desktop_app": true,
+      "description": "Free live channels and on-demand streaming.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Live TV"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://pluto.tv/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "tubi",
+      "display_name": "Tubi",
+      "category": "Live TV",
+      "is_desktop_app": true,
+      "description": "Free live channels and on-demand movies and shows.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Live TV"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://tubitv.com/live"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "roku-channel",
+      "display_name": "The Roku Channel",
+      "category": "Live TV",
+      "is_desktop_app": true,
+      "description": "Live channels and on-demand entertainment where available.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Live TV"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://therokuchannel.roku.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "youtube-tv",
+      "display_name": "YouTube TV",
+      "category": "Live TV",
+      "is_desktop_app": true,
+      "description": "Subscription live TV service in the United States.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Live TV"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://tv.youtube.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "sling-tv",
+      "display_name": "Sling TV",
+      "category": "Live TV",
+      "is_desktop_app": true,
+      "description": "U.S. live TV subscriptions and free streaming options.",
+      "why_it_matters": "Opens in its own window from a Windows Start menu shortcut.",
+      "used_for": [
+        "Live TV"
+      ],
+      "install_method": "web-app",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.sling.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "virtualbox",
+      "display_name": "Oracle VirtualBox",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Creates and runs virtual machines on Windows.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": true,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "Oracle.VirtualBox"
+      ],
+      "fallback_urls": [
+        "https://www.virtualbox.org/wiki/Downloads"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "Oracle VM VirtualBox",
+          "Oracle VirtualBox"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "vmware-workstation",
+      "display_name": "VMware Workstation Pro",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Desktop hypervisor for running and managing local virtual machines.",
+      "why_it_matters": "Use the publisher’s Windows installer.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": true,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "VMware Workstation",
+          "VMware Workstation Pro"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "qemu",
+      "display_name": "QEMU",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Emulates machine architectures and runs virtual machines from the command line.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "SoftwareFreedomConservancy.QEMU"
+      ],
+      "fallback_urls": [
+        "https://www.qemu.org/download/#windows"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "QEMU"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "multipass",
+      "display_name": "Multipass",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Creates local Ubuntu virtual machines from the command line.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "Canonical.Multipass"
+      ],
+      "fallback_urls": [
+        "https://canonical.com/multipass/install"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "Multipass"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "vagrant",
+      "display_name": "Vagrant",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Creates repeatable development environments using a VM provider.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "Hashicorp.Vagrant"
+      ],
+      "fallback_urls": [
+        "https://developer.hashicorp.com/vagrant/install"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "Vagrant"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "hyper-v",
+      "display_name": "Hyper-V setup guide",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Microsoft's guide to the optional Hyper-V feature on supported Windows editions.",
+      "why_it_matters": "Open Microsoft’s instructions for your Windows edition.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "link",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "windows-sandbox",
+      "display_name": "Windows Sandbox setup guide",
+      "category": "Virtual machines",
+      "is_desktop_app": true,
+      "description": "Microsoft's guide to enabling a disposable Windows environment.",
+      "why_it_matters": "Open Microsoft’s instructions for your Windows edition.",
+      "used_for": [
+        "Virtual machines"
+      ],
+      "install_method": "link",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-install"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "parsec",
+      "display_name": "Parsec",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Low-latency remote desktop and game streaming.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "Parsec.Parsec"
+      ],
+      "fallback_urls": [
+        "https://parsec.app/downloads"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [
+          "%ProgramFiles%\\Parsec\\parsecd.exe",
+          "%LOCALAPPDATA%\\Parsec\\parsecd.exe"
+        ],
+        "registry_patterns": [
+          "Parsec"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "anydesk",
+      "display_name": "AnyDesk",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Remote desktop and support sessions.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "AnyDesk.AnyDesk"
+      ],
+      "fallback_urls": [
+        "https://anydesk.com/en/downloads/windows"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "AnyDesk"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "teamviewer",
+      "display_name": "TeamViewer",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Remote access and support sessions.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "TeamViewer.TeamViewer"
+      ],
+      "fallback_urls": [
+        "https://www.teamviewer.com/en/download/windows/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "TeamViewer"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "rustdesk",
+      "display_name": "RustDesk",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Open-source remote desktop client with self-hosting options.",
+      "why_it_matters": "Use the publisher’s Windows installer.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "manual",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [],
+      "fallback_urls": [
+        "https://rustdesk.com/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "RustDesk"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "moonlight",
+      "display_name": "Moonlight",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Streams games and desktops from a compatible host.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "MoonlightGameStreamingProject.Moonlight"
+      ],
+      "fallback_urls": [
+        "https://moonlight-stream.org/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "Moonlight Game Streaming"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "realvnc-viewer",
+      "display_name": "RealVNC Viewer",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Connects to remote systems using VNC.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "RealVNC.VNCViewer"
+      ],
+      "fallback_urls": [
+        "https://www.realvnc.com/en/connect/download/viewer/"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "VNC Viewer",
+          "RealVNC Viewer"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "tightvnc",
+      "display_name": "TightVNC",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Provides a VNC viewer and optional server for Windows.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "GlavSoft.TightVNC"
+      ],
+      "fallback_urls": [
+        "https://www.tightvnc.com/download.php"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "TightVNC"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "nomachine",
+      "display_name": "NoMachine",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Connects to NoMachine desktops.",
+      "why_it_matters": "Available through Windows Package Manager.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "NoMachine.NoMachine"
+      ],
+      "fallback_urls": [
+        "https://www.nomachine.com/download"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [
+          "NoMachine"
+        ],
+        "version_commands": [],
+        "env_vars": [],
+        "winget_names": []
+      }
+    },
+    {
+      "tool_id": "windows-app",
+      "display_name": "Windows App",
+      "category": "Remote desktop",
+      "is_desktop_app": true,
+      "description": "Microsoft's client for supported remote desktops and cloud PCs.",
+      "why_it_matters": "Available through Microsoft Store.",
+      "used_for": [
+        "Remote desktop"
+      ],
+      "install_method": "winget",
+      "install_tier": "Optional",
+      "is_heavy": false,
+      "importance_score": 30,
+      "goal_tags": [
+        "personal_apps"
+      ],
+      "winget_ids": [
+        "9N1F85V9T8BN"
+      ],
+      "winget_source": "msstore",
+      "fallback_urls": [
+        "https://learn.microsoft.com/en-us/windows-app/overview"
+      ],
+      "detection": {
+        "executables": [],
+        "common_paths": [],
+        "registry_patterns": [],
+        "version_commands": [],
         "env_vars": [],
         "winget_names": []
       }

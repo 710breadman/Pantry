@@ -92,7 +92,18 @@ public sealed class ToolInfoDialogViewModel
 
         if (tool.WingetIds.Count > 0)
         {
-            return $"winget ({tool.WingetIds[0]})";
+            var source = tool.WingetSource == "msstore" ? "Microsoft Store" : "WinGet";
+            return $"{source} ({tool.WingetIds[0]})";
+        }
+
+        if (tool.InstallMethod == "web-app")
+        {
+            return "Start menu shortcut";
+        }
+
+        if (tool.InstallMethod == "link")
+        {
+            return "Official website";
         }
 
         if (!string.IsNullOrWhiteSpace(tool.InstallMethod))
@@ -106,12 +117,14 @@ public sealed class ToolInfoDialogViewModel
     private static string BuildActions(ToolScanResult result)
     {
         var actions = new List<string>();
-        if (result.CanInstall) actions.Add("Install with the configured package source.");
+        if (result.CanAutoInstall) actions.Add(result.IsWebApp ? "Create an app shortcut in the Start menu." : "Install with the configured package source.");
+        if (result.CanOpenWebsite) actions.Add("Open the official website in your browser.");
+        if (result.CanDownload) actions.Add("Use Download to open the publisher’s website.");
         if (result.CanUpdate) actions.Add("Update with winget or the configured updater.");
         if (result.CanRepair) actions.Add("Repair by reinstalling or revalidating the executable.");
         if (result.CanFixPath) actions.Add("Fix PATH by adding the install directory to user PATH.");
         if (result.Status == ToolStatus.AuthNeeded && result.ToolId.Equals("github-cli", StringComparison.OrdinalIgnoreCase)) actions.Add("Run: gh auth login");
-        if (result.CanOpen) actions.Add("Open the detected install folder.");
+        if (result.CanOpen) actions.Add(result.IsWebApp ? "Launch the app window." : "Open the detected install folder.");
         return actions.Count == 0 ? "No direct action is needed for this tool." : string.Join(Environment.NewLine, actions.Select(x => "- " + x));
     }
 

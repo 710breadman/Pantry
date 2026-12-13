@@ -37,7 +37,6 @@
       "tier": "Recommended",
       "order": 30,
       "configFlag": "installWindowsTerminal",
-      "validation": { "executable": "wt", "arguments": ["--version"] },
       "fallbackUrl": "https://apps.microsoft.com/detail/9n0dx20hk701",
       "adminRequired": false,
       "rebootMayBeRequired": false
