@@ -1,20 +1,20 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F1F5F9" />
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F7F7F6" />
     <SolidColorBrush x:Key="AppPanelBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="AppPanelAltBrush" Color="#E7EEF7" />
-    <SolidColorBrush x:Key="AppBorderBrush" Color="#AAB9CC" />
-    <SolidColorBrush x:Key="AppTextBrush" Color="#152238" />
-    <SolidColorBrush x:Key="AppMutedTextBrush" Color="#46576E" />
-    <SolidColorBrush x:Key="AppAccentBrush" Color="#1753AE" />
+    <SolidColorBrush x:Key="AppPanelAltBrush" Color="#FFF1D7" />
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#D5D7DB" />
+    <SolidColorBrush x:Key="AppTextBrush" Color="#202126" />
+    <SolidColorBrush x:Key="AppMutedTextBrush" Color="#5E636B" />
+    <SolidColorBrush x:Key="AppAccentBrush" Color="#8A4B00" />
     <SolidColorBrush x:Key="InputBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SidebarBrush" Color="#E7EEF7" />
-    <SolidColorBrush x:Key="RowBrush" Color="#F8FAFC" />
-    <SolidColorBrush x:Key="ButtonBrush" Color="#E3EBF6" />
-    <SolidColorBrush x:Key="SidebarBorderBrush" Color="#CED9E8" />
-    <SolidColorBrush x:Key="SoftBorderBrush" Color="#D1DCEB" />
-    <SolidColorBrush x:Key="HoverBrush" Color="#CCDDF2" />
-    <SolidColorBrush x:Key="PrimaryBrush" Color="#245ACB" />
-    <SolidColorBrush x:Key="PrimaryBorderBrush" Color="#2155BF" />
-    <SolidColorBrush x:Key="DisabledBrush" Color="#64748B" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="RowBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ButtonBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SidebarBorderBrush" Color="#E2E3E4" />
+    <SolidColorBrush x:Key="SoftBorderBrush" Color="#E2E3E4" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#F2F3F5" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#FFB33E" />
+    <SolidColorBrush x:Key="PrimaryBorderBrush" Color="#EEA334" />
+    <SolidColorBrush x:Key="DisabledBrush" Color="#767A81" />
 </ResourceDictionary>

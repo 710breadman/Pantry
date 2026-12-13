@@ -292,6 +292,10 @@ For each future iteration:
 
 ## Iteration Log
 
+### 2026-12-13 — UI-01 Amber local build 0.3.1
+
+Built the native Amber dashboard, sidebar, catalog rows, shared controls and dialog styling. The desktop and portable packages are unsigned local builds. All 29 native tests, source and packaged UI checks, packaged smoke and contract checks, CLI self-test and tests/Check-Amber.ps1 passed. Verified the executable checksum and rendered all six screens offscreen with sample counts in both themes. Interactive profile, keyboard, populated catalog and DPI testing remain open.
+
 ### 2026-12-12 — UI-01 Amber desktop refresh
 
 Planned. The [implementation plan](AMBER_UI_PLAN.md) includes nine Amber
@@ -357,3 +361,4 @@ in both themes. This planning entry changes documentation only.
 - Verified packaged EXE smoke and contract checks.
 - Identified hygiene, catalog drift, release provenance, test, stale-report,
   maintainability, and artifact-retention risks.
+

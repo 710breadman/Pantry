@@ -1,4 +1,4 @@
-<Window x:Class="DevToolsCurator.App.MainWindow"
+<Window FontFamily="Segoe UI" FontSize="14" x:Class="DevToolsCurator.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:app="clr-namespace:DevToolsCurator.App"
@@ -19,37 +19,7 @@
         <app:StatusIconConverter x:Key="StatusIcon" />
 
 
-        <Style TargetType="Button">
-            <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
-            <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="12,7" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="Margin" Value="0,0,8,8" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6">
-                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Opacity" Value="0.82" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.45" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource AmberButton}"/>
 
         <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -61,7 +31,7 @@
 
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Foreground" Value="#2B1A08" />
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderBrush}" />
         </Style>
 
@@ -78,16 +48,14 @@
             <Border Background="{DynamicResource RowBrush}"
                     BorderBrush="{DynamicResource SoftBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="6"
+                    CornerRadius="8"
                     Margin="0,0,0,8"
                     Padding="12"
                     PreviewMouseLeftButtonDown="ToolRow_OnMouseDown">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="34" />
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="1.2*" />
-                        <ColumnDefinition Width="1.6*" />
+                        <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Border Width="24"
@@ -103,22 +71,13 @@
                                    VerticalAlignment="Center" />
                     </Border>
 
-                    <StackPanel Grid.Column="1" Margin="6,0,16,0">
-                        <TextBlock Text="{Binding DisplayName}" FontSize="15" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding Tool.Description}" Foreground="{DynamicResource AppMutedTextBrush}" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Grid.Column="1" Margin="6,0,10,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DisplayName}" ToolTip="{Binding Tool.Description}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Foreground="{DynamicResource AppMutedTextBrush}" FontSize="13" TextWrapping="Wrap" ToolTip="{Binding DetectedPath}">
+                            <Run Text="{Binding StatusText, Mode=OneWay}"/>  <Run Text="{Binding Version, Mode=OneWay}"/>
+                        </TextBlock>
                     </StackPanel>
-
-                    <StackPanel Grid.Column="2" Margin="0,0,16,0">
-                        <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource AppTextBrush}" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding Version}" Foreground="{DynamicResource AppMutedTextBrush}" TextTrimming="CharacterEllipsis" />
-                    </StackPanel>
-
-                    <StackPanel Grid.Column="3" Margin="0,0,16,0">
-                        <TextBlock Text="{Binding DetectedPath}" Foreground="{DynamicResource AppMutedTextBrush}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding DetectionSource}" Foreground="{DynamicResource AppMutedTextBrush}" />
-                    </StackPanel>
-
-                    <WrapPanel Grid.Column="4" VerticalAlignment="Center">
+                    <WrapPanel Grid.Column="2" MaxWidth="220" VerticalAlignment="Center">
                         <Button Content="{Binding InstallActionText}"
                                 Visibility="{Binding CanAutoInstall, Converter={StaticResource BoolToVisibility}}"
                                 Command="{Binding DataContext.InstallToolCommand, RelativeSource={RelativeSource AncestorType=Window}}"
@@ -195,21 +154,119 @@
 
         <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource SidebarBorderBrush}" BorderThickness="0,0,1,0" Padding="18">
             <DockPanel LastChildFill="False">
-                <Button DockPanel.Dock="Bottom" x:Name="ThemeToggle" Click="ThemeToggle_OnClick"
-                        HorizontalAlignment="Left" Margin="0" />
-                <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Text="The Pantry" FontSize="24" FontWeight="Bold" />
-                    <TextBlock Text="{Binding StatusMessage}" Margin="0,12,0,18" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
-                    <ProgressBar Height="4" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                <Button DockPanel.Dock="Bottom" x:Name="ThemeToggle" Click="ThemeToggle_OnClick" Margin="0" />
+                <StackPanel DockPanel.Dock="Bottom" Margin="4,0,4,18">
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" FontSize="13"/>
+                    <ProgressBar Height="4" Margin="0,8,0,0" Foreground="{DynamicResource PrimaryBrush}" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"/>
                 </StackPanel>
-
-                <StackPanel DockPanel.Dock="Top" Margin="0,28,0,0">
-                    <Button Style="{StaticResource NavButton}" Content="Dashboard" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" />
-                    <Button Style="{StaticResource NavButton}" Content="New PC Setup" Command="{Binding NavigateCommand}" CommandParameter="New PC Setup" />
-                    <Button Style="{StaticResource NavButton}" Content="Tools" Command="{Binding NavigateCommand}" CommandParameter="Tools" />
-                    <Button Style="{StaticResource NavButton}" Content="Updates" Command="{Binding NavigateCommand}" CommandParameter="Updates" />
-                    <Button Style="{StaticResource NavButton}" Content="Issues" Command="{Binding NavigateCommand}" CommandParameter="Issues" />
-                    <Button Style="{StaticResource NavButton}" Content="Reports" Command="{Binding NavigateCommand}" CommandParameter="Reports" />
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="4,6,0,26">
+                        <Image Source="/Assets/the-pantry-icon.png" Width="36" Height="36"/>
+                        <TextBlock Text="The Pantry" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="20" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Dashboard" AutomationProperties.Name="Dashboard">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Dashboard">
+                                        <Setter Property="Background" Value="{DynamicResource AppPanelAltBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="17" Text="&#xE80F;" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Dashboard"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="New PC Setup" AutomationProperties.Name="New PC Setup">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="New PC Setup">
+                                        <Setter Property="Background" Value="{DynamicResource AppPanelAltBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="17" Text="&#xE7F8;" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="New PC Setup"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Tools" AutomationProperties.Name="Tools">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Tools">
+                                        <Setter Property="Background" Value="{DynamicResource AppPanelAltBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="17" Text="&#xE90F;" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Tools"/>
+                        </StackPanel>
+                    </Button>
+                    <Separator Margin="8,14" Background="{DynamicResource SoftBorderBrush}"/>
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Updates" AutomationProperties.Name="Updates">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Updates">
+                                        <Setter Property="Background" Value="{DynamicResource AppPanelAltBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="17" Text="&#xE895;" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Updates"/><TextBlock FontWeight="SemiBold" Margin="10,0,0,0" Text="{Binding Cards[1].Value, FallbackValue=—}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Issues" AutomationProperties.Name="Issues">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Issues">
+                                        <Setter Property="Background" Value="{DynamicResource AppPanelAltBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="17" Text="&#xE7BA;" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Issues"/><TextBlock FontWeight="SemiBold" Margin="10,0,0,0" Text="{Binding Cards[2].Value, FallbackValue=—}"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding NavigateCommand}" CommandParameter="Reports" AutomationProperties.Name="Reports">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentView}" Value="Reports">
+                                        <Setter Property="Background" Value="{DynamicResource AppPanelAltBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe Fluent Icons" FontSize="17" Text="&#xE8A5;" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Reports"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -220,23 +277,72 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Margin="0,0,0,18" Text="{Binding CurrentView}" FontSize="30" FontWeight="Bold" />
+            <DockPanel Margin="0,0,14,24">
+                <Button DockPanel.Dock="Right" Content="↻   Rescan" Command="{Binding RescanCommand}" Margin="0"
+                        Visibility="{Binding CurrentView, Converter={StaticResource ViewVisibility}, ConverterParameter=Dashboard}"/>
+                <TextBlock Text="{Binding CurrentView}" FontSize="28" FontWeight="SemiBold"/>
+            </DockPanel>
 
             <Grid Grid.Row="1">
                 <ScrollViewer Visibility="{Binding CurrentView, Converter={StaticResource ViewVisibility}, ConverterParameter=Dashboard}" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
-                                <TextBlock Text="Set up this PC" FontSize="22" FontWeight="SemiBold" />
-                                <TextBlock Text="Choose everyday apps or build a development setup." Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,6,0,16" TextWrapping="Wrap" />
-                                <WrapPanel>
-                                    <Button Style="{StaticResource PrimaryButton}" Content="Choose apps" Command="{Binding NavigateCommand}" CommandParameter="New PC Setup" />
-                                    <Button Content="Developer setup wizard" Command="{Binding StartWizardCommand}" />
-                                    <Button Content="Rescan" Command="{Binding RescanCommand}" />
-                                </WrapPanel>
-                            </StackPanel>
+                        <Border CornerRadius="16" Margin="0,0,14,28" Padding="32,20">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.4">
+                                    <GradientStop Color="#24262D" Offset="0"/>
+                                    <GradientStop Color="#40362E" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Set up this PC" FontSize="34" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="Choose everyday apps or build a development setup for your projects." MaxWidth="345" HorizontalAlignment="Left" Foreground="#D2D4DB" FontSize="16" Margin="0,8,0,24" TextWrapping="Wrap"/>
+                                    <WrapPanel>
+                                        <Button Style="{StaticResource PrimaryButton}" Content="Choose apps   →" Command="{Binding NavigateCommand}" CommandParameter="New PC Setup"/>
+                                        <Button Content="Developer setup wizard" Background="#373940" BorderBrush="#686A72" Foreground="White" Command="{Binding StartWizardCommand}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <Viewbox Grid.Column="1" Height="210" IsHitTestVisible="False">
+                                    <Canvas Width="280" Height="216">
+                                        <Path Data="M8,139 L142,66 273,137 140,210 Z" Fill="#26272B" Stroke="#886B43" StrokeThickness="2"/>
+                                    <Canvas Canvas.Left="139" Canvas.Top="10">
+                                        <Path Fill="#FFE1A1" Data="M0,0 L58,29.0 0,58 -58,29.0 Z"/>
+                                        <Path Fill="#FFB33E" Data="M-58,29.0 L0,58 0,116 -58,87.0 Z"/>
+                                        <Path Fill="#DA791E" Data="M0,58 L58,29.0 58,87.0 0,116 Z"/>
+                                        <TextBlock Canvas.Left="-44.08" Canvas.Top="49.3" FontFamily="Segoe Fluent Icons" FontSize="30.16" Foreground="#643810" Text="&#xECA5;">
+                                            <TextBlock.RenderTransform><SkewTransform AngleY="26"/></TextBlock.RenderTransform>
+                                        </TextBlock>
+                                    </Canvas>
+                                    <Canvas Canvas.Left="78" Canvas.Top="82">
+                                        <Path Fill="#666974" Data="M0,0 L47,23.5 0,47 -47,23.5 Z"/>
+                                        <Path Fill="#40434C" Data="M-47,23.5 L0,47 0,94 -47,70.5 Z"/>
+                                        <Path Fill="#292C33" Data="M0,47 L47,23.5 47,70.5 0,94 Z"/>
+                                        <TextBlock Canvas.Left="-35.72" Canvas.Top="39.949999999999996" FontFamily="Segoe Fluent Icons" FontSize="24.44" Foreground="#FFBF58" Text="&#xE756;">
+                                            <TextBlock.RenderTransform><SkewTransform AngleY="26"/></TextBlock.RenderTransform>
+                                        </TextBlock>
+                                    </Canvas>
+                                    <Canvas Canvas.Left="205" Canvas.Top="76">
+                                        <Path Fill="#FFF0CE" Data="M0,0 L43,21.5 0,43 -43,21.5 Z"/>
+                                        <Path Fill="#FFDEAE" Data="M-43,21.5 L0,43 0,86 -43,64.5 Z"/>
+                                        <Path Fill="#D19C59" Data="M0,43 L43,21.5 43,64.5 0,86 Z"/>
+                                        <TextBlock Canvas.Left="-32.68" Canvas.Top="36.55" FontFamily="Segoe Fluent Icons" FontSize="22.36" Foreground="#643810" Text="&#xE713;">
+                                            <TextBlock.RenderTransform><SkewTransform AngleY="26"/></TextBlock.RenderTransform>
+                                        </TextBlock>
+                                    </Canvas>
+                                    <Canvas Canvas.Left="143" Canvas.Top="133">
+                                        <Path Fill="#FFCF78" Data="M0,0 L34,17.0 0,34 -34,17.0 Z"/>
+                                        <Path Fill="#F99828" Data="M-34,17.0 L0,34 0,68 -34,51.0 Z"/>
+                                        <Path Fill="#D57219" Data="M0,34 L34,17.0 34,51.0 0,68 Z"/>
+                                        <TextBlock Canvas.Left="-25.84" Canvas.Top="28.9" FontFamily="Segoe Fluent Icons" FontSize="17.68" Foreground="#643810" Text="&#xE896;">
+                                            <TextBlock.RenderTransform><SkewTransform AngleY="26"/></TextBlock.RenderTransform>
+                                        </TextBlock>
+                                    </Canvas>
+                                    </Canvas>
+                                </Viewbox>
+                            </Grid>
                         </Border>
-
+                        <TextBlock Text="Scan results" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,14"/>
                         <ItemsControl ItemsSource="{Binding Cards}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -245,13 +351,18 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource Card}">
+                                    <Button HorizontalContentAlignment="Stretch" Margin="0,0,14,14" Padding="21" Background="{DynamicResource AppPanelBrush}" BorderBrush="{DynamicResource SoftBorderBrush}"
+                                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Destination}">
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Title}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="13" />
-                                            <TextBlock Text="{Binding Value}" FontSize="28" FontWeight="Bold" Margin="0,7,0,4" TextWrapping="Wrap" />
-                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="↗" Foreground="{DynamicResource AppMutedTextBrush}"/>
+                                                <TextBlock FontFamily="Segoe Fluent Icons" Text="{Binding Glyph}" FontSize="24" Foreground="{DynamicResource AppAccentBrush}"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Value}" FontSize="36" FontWeight="SemiBold" Margin="0,13,0,4"/>
+                                            <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="13" Margin="0,5,0,0" TextWrapping="Wrap"/>
                                         </StackPanel>
-                                    </Border>
+                                    </Button>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -268,7 +379,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <Border Grid.ColumnSpan="2" Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Border Grid.ColumnSpan="2" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,14">
                         <DockPanel LastChildFill="False">
                             <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Review and install"
                                     Command="{Binding InstallSelectedCommand}" Margin="0" />
@@ -324,8 +435,8 @@
                     <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,0,14">
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
-                            <TextBlock Text="Details" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding SelectedToolDetails}" Margin="0,10,0,0" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedTool.DisplayName, TargetNullValue=Details, FallbackValue=Details}" TextWrapping="Wrap" FontSize="19" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedToolDetails}" Margin="0,10,0,0" LineHeight="21" Foreground="{DynamicResource AppMutedTextBrush}" TextWrapping="Wrap" />
                             <Button Content="Copy Diagnostics" Command="{Binding CopyDiagnosticsCommand}" Margin="0,16,0,0" />
                         </StackPanel>
                         </ScrollViewer>

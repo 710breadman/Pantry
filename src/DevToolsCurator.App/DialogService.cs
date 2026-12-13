@@ -56,6 +56,7 @@ public sealed class DialogService : IDialogService
         var list = new TextBox
         {
             Text = details,
+            Padding = new Thickness(14),
             IsReadOnly = true,
             TextWrapping = TextWrapping.Wrap,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
@@ -125,7 +126,8 @@ public sealed class DialogService : IDialogService
         window.SetResourceReference(Control.BackgroundProperty, "AppBackgroundBrush");
         window.SetResourceReference(Control.ForegroundProperty, "AppTextBrush");
 
-        var content = new DockPanel { Margin = new Thickness(18) };
+        window.FontSize = 14;
+        var content = new DockPanel { Margin = new Thickness(24) };
         var intro = new TextBlock { Text = summary, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) };
         DockPanel.SetDock(intro, Dock.Top);
         content.Children.Add(intro);
@@ -133,6 +135,10 @@ public sealed class DialogService : IDialogService
         var actions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0) };
         var cancel = new Button { Content = "Cancel", IsCancel = true, Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0) };
         var accept = new Button { Content = actionLabel, Padding = new Thickness(14, 7, 14, 7) };
+        cancel.SetResourceReference(FrameworkElement.StyleProperty, "AmberButton");
+        accept.SetResourceReference(FrameworkElement.StyleProperty, "AmberButton");
+        accept.SetResourceReference(Control.BackgroundProperty, "PrimaryBrush");
+        accept.Foreground = System.Windows.Media.Brushes.Black;
         accept.Click += (_, _) => window.DialogResult = true;
         actions.Children.Add(cancel);
         actions.Children.Add(accept);

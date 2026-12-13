@@ -11,6 +11,8 @@ namespace DevToolsCurator.App;
 
 public sealed class DashboardCard
 {
+    public string Destination { get; init; } = "";
+    public string Glyph { get; init; } = "";
     public string Title { get; init; } = "";
     public string Value { get; init; } = "";
     public string Detail { get; init; } = "";
@@ -263,7 +265,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             var tool = SelectedTool.Tool;
             var goals = tool is null ? "" : string.Join(", ", tool.GoalTags);
-            return $"{SelectedTool.DisplayName}\n\nWhat this is: {tool?.Description}\n\nWhy it matters: {tool?.WhyItMatters}\n\nNeeded for: {goals}\n\nInstalled version/path: {SelectedTool.Version} {SelectedTool.DetectedPath}\n\nDetection: {SelectedTool.DetectionSummary}\n\nSuggested action: {SelectedTool.SuggestedAction}. {SelectedTool.Diagnostic}";
+            return $"{tool?.Description}\n\nWhy it matters: {tool?.WhyItMatters}\n\nNeeded for: {goals}\n\nInstalled version/path: {SelectedTool.Version} {SelectedTool.DetectedPath}\n\nDetection: {SelectedTool.DetectionSource}\n{SelectedTool.DetectionSummary}\n\nSuggested action: {SelectedTool.SuggestedAction}. {SelectedTool.Diagnostic}";
         }
     }
 
@@ -860,9 +862,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         Cards.Clear();
         var installedApps = _snapshot.Tools.Count(x => IsPersonalApp(x)
             && x.Status is ToolStatus.Installed_Current or ToolStatus.Installed_Outdated or ToolStatus.Installed_NotOnPath);
-        Cards.Add(new DashboardCard { Title = "Apps detected", Value = installedApps.ToString(), Detail = "See installed apps in New PC Setup." });
-        Cards.Add(new DashboardCard { Title = "Updates available", Value = _operations.GetUpdateTargets(_snapshot.Tools).Count.ToString(), Detail = "Detected through winget upgrade when available" });
-        Cards.Add(new DashboardCard { Title = "Actions needed", Value = _snapshot.Tools.Count(x => x.RequiresAttention).ToString(), Detail = "Authentication, repair, PATH, and restart" });
+        Cards.Add(new DashboardCard { Destination = "New PC Setup", Glyph = "\uE71D", Title = "Apps detected", Value = installedApps.ToString(), Detail = "See installed apps in New PC Setup." });
+        Cards.Add(new DashboardCard { Destination = "Updates", Glyph = "\uE895", Title = "Updates available", Value = _operations.GetUpdateTargets(_snapshot.Tools).Count.ToString(), Detail = "Detected through winget upgrade when available" });
+        Cards.Add(new DashboardCard { Destination = "Issues", Glyph = "\uE7BA", Title = "Actions needed", Value = _snapshot.Tools.Count(x => x.RequiresAttention).ToString(), Detail = "Authentication, repair, PATH, and restart" });
 
         _selectedAppIds.IntersectWith(_snapshot.Tools.Where(IsPersonalApp).Select(x => x.ToolId));
         _selectedToolIds.IntersectWith(_snapshot.Tools.Where(x => x.Tool is not null).Select(x => x.ToolId));

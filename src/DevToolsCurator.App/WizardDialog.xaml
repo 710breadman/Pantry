@@ -1,4 +1,4 @@
-<Window x:Class="DevToolsCurator.App.WizardDialog"
+<Window FontFamily="Segoe UI" FontSize="14" x:Class="DevToolsCurator.App.WizardDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:app="clr-namespace:DevToolsCurator.App"
@@ -13,18 +13,10 @@
         Foreground="{DynamicResource AppTextBrush}">
     <Window.Resources>
         <app:IntEqualsVisibilityConverter x:Key="StepVisibility" />
-        <Style TargetType="Button">
-            <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
-            <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="14,9" />
-            <Setter Property="Margin" Value="0,0,8,0" />
-            <Setter Property="Cursor" Value="Hand" />
-        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource AmberButton}"/>
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Foreground" Value="#2B1A08" />
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderBrush}" />
         </Style>
     </Window.Resources>
@@ -37,11 +29,12 @@
 
         <StackPanel>
             <TextBlock Text="The Pantry Setup Wizard" FontSize="28" FontWeight="Bold" />
+            <ProgressBar Height="4" Margin="0,12,0,4" Minimum="-1" Maximum="4" Value="{Binding StepIndex, Mode=OneWay}" Foreground="{DynamicResource PrimaryBrush}" Background="{DynamicResource SoftBorderBrush}" />
             <TextBlock Text="{Binding StepLabel}" Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,6,0,12" />
-            <ProgressBar Minimum="0" Maximum="4" Value="{Binding StepIndex}" Height="5" />
+
         </StackPanel>
 
-        <Border Grid.Row="1" Background="{DynamicResource AppPanelBrush}" BorderBrush="{DynamicResource SoftBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,18,0,18">
+        <Border Grid.Row="1" Background="{DynamicResource AppPanelBrush}" BorderBrush="{DynamicResource SoftBorderBrush}" BorderThickness="1" CornerRadius="15" Padding="18" Margin="0,18,0,18">
             <Grid>
                 <StackPanel Visibility="{Binding StepIndex, Converter={StaticResource StepVisibility}, ConverterParameter=0}">
                     <TextBlock Text="What do you want to build?" FontSize="22" FontWeight="SemiBold" />
